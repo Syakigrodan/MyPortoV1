@@ -1,12 +1,10 @@
-# SyakiPortofolioV1 — Syakirana Aurieli Pasa
+# MyPortoV1 — Syakirana Aurieli Pasa
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
 [![Playwright](https://img.shields.io/badge/Playwright-tested-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev)
-
-**Demo:** `npm run dev` → http://localhost:4173
 
 ## Tentang
 
@@ -20,7 +18,7 @@ Seluruh konten utama berbahasa Indonesia dengan sakelar **ID / EN**, dan seluruh
 | --- | --- |
 | **Dual Physical Theme** | Carbon Ink (`#0E0E0D`) & Archival Paper (`#F3EFE6`) + aksen Cyan (`#00E5FF`), tersimpan sebelum render pertama lewat preload script. |
 | **Bahasa Indonesia / English** | Sakelar `ID / EN` di bilah atas dan Command Palette; pilihan tersimpan di `localStorage` (`syaki-lang`), default Bahasa Indonesia, `<html lang>` ikut sinkron. |
-| **7 Proyek Asli** | `TanyaMateri`, `SiagaKU` ([Zilfs/SiagaKU](https://github.com/Zilfs/SiagaKU), peran Backend & Data), `Sarga`, `Kopi Senja`, `MatsiGerbangLogika` (5 unggulan), plus `SaintekFood` & `MyPortoV1` di arsip — 17 screenshot asli dari repo sumber. |
+| **7 Proyek Asli** | `TanyaMateri`, `SiagaKU` ([Zilfs/SiagaKU](https://github.com/Zilfs/SiagaKU), peran Backend & Data), `Sarga`, `Kopi Senja`, `MatsiGerbangLogika` (5 unggulan), plus `SaintekFood` & `MyPortoV1` di arsip — dilengkapi 17 screenshot asli. |
 | **Project Inspector** | Detail problem/solution, metrik, galeri screenshot, tahap alur kerja, dan keputusan teknis; navigasi `←` / `→` antar proyek. |
 | **Interactive Engineering Lab** | Diagnostic shell (`help`, `whoami`, `projects`, `education`, `skills`, `experience`, `honors`, `contact`), simulator 7 gerbang logika `MatsiGerbangLogika`, dan penjelasan alur `TanyaMateri`. |
 | **Keahlian & Riwayat** | 32 teknologi (Bahasa Pemrograman, Framework & Library, Database & Alat) tanpa pemisahan tingkat; magang Web Developer di PT Adhimatrama (Tebet) & PT Morena Rent (Alternatif Cibubur), serta **Staff Biro TI · Departemen Media & Komunikasi, BEM FIKTI UG**. |
@@ -87,27 +85,23 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:4173`.
+Buka alamat yang ditampilkan Vite di terminal.
 
 ## Pengujian & Verifikasi
 
 ```bash
 npm run typecheck     # TypeScript strict
-npm run verify        # Aset, identitas & batasan konten (juga cek kesamaan CV lokal bila ada)
+npm run verify        # Aset, identitas & batasan konten
 npm run build         # Bundle produksi ke dist/
 node node_modules/@playwright/test/cli.js test --reporter=list
 ```
 
 ## CV & Kontak
 
-- **CV:** [`docs/CV/CV Syaki.pdf`](docs/CV/CV%20Syaki.pdf) → disajikan dari [`public/CV_Syakirana.pdf`](public/CV_Syakirana.pdf) (belum diperbarui isinya; salin ulang berkas ke `public/` saat CV baru tersedia)
+- **CV:** [`docs/CV/CV Syaki.pdf`](docs/CV/CV%20Syaki.pdf) — tersedia juga untuk dilihat & diunduh langsung lewat tombol **Lihat CV** di situs
 - **GitHub:** [github.com/Syakigrodan](https://github.com/Syakigrodan)
 - **LinkedIn:** [linkedin.com/in/syakirana-aurieli-pasa](https://www.linkedin.com/in/syakirana-aurieli-pasa/)
 - **Email:** `syakirana.2005@gmail.com`
-
-## Berkas lokal (tidak di-commit)
-
-Arsip PDF asli sertifikat di `docs/sertifikat/` sengaja **tidak diunggah** ke repo (ukurannya ~36 MB dan sudah ada versi terkompresi di `public/sertifikat/`). Berkas CV asli `docs/CV/CV Syaki.pdf` ikut di-commit agar sumbernya tersedia, sementara `docs/screenshots/` berisi tangkapan layar website untuk README ini.
 
 ## Lisensi
 

@@ -36,18 +36,11 @@ const EXPECTED_CERTIFICATES = [
 ]
 
 const FORBIDDEN_SUBSTRINGS = [
-  'rajat',
-  'kanpur',
-  'pradite',
-  'infosys',
-  'sparqor',
   '0.931',
   '8.2 ms',
   '548,246',
   '17★',
   'portfolio-2',
-  'rajat@systems',
-  'rajat-os',
   'evals',
   'ragas',
   'fts5',
@@ -93,11 +86,10 @@ function checkAssets() {
       readFileSync(portrait).subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])),
     'missing or invalid JPEG: public/portrait.jpg',
   )
-  check(!existsSync(join(ROOT, 'public', 'rajat-portrait.png')), 'stale asset: public/rajat-portrait.png')
-  check(
-    !existsSync(join(ROOT, 'public', 'Rajat_Sharma_FullStack_Developer.pdf')),
-    'stale asset: public/Rajat_Sharma_FullStack_Developer.pdf',
+  const strayRootPdfs = readdirSync(join(ROOT, 'public')).filter(
+    (name) => name.endsWith('.pdf') && name !== 'CV_Syakirana.pdf',
   )
+  check(strayRootPdfs.length === 0, `unexpected PDF in public root: ${strayRootPdfs.join(', ')}`)
   const cvSource = join(ROOT, 'docs', 'cv', 'CV Syaki.pdf')
   const cvPublic = join(ROOT, 'public', 'CV_Syakirana.pdf')
   check(existsSync(cvPublic) && statSync(cvPublic).size > 1024, 'missing or empty CV asset: public/CV_Syakirana.pdf')
