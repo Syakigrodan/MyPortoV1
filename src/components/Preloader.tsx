@@ -9,10 +9,7 @@ interface PreloaderProps {
 export function Preloader({ onComplete }: PreloaderProps) {
   const { t } = useLang()
   const [progress, setProgress] = useState(0)
-  const [visible, setVisible] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  })
+  const [visible, setVisible] = useState(true)
 
   useEffect(() => {
     if (!visible) {
