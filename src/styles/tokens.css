@@ -1,0 +1,62 @@
+/* Editorial Monochrome + International Vermilion Design Tokens */
+:root,
+html[data-theme='ink'] {
+  --bg: #0e0e0d;
+  --bg-elevated: #161614;
+  --bg-panel: #1c1b18;
+  --bg-glass: rgba(14, 14, 13, 0.82);
+  --ink: #f2efe9;
+  --ink-secondary: #cbc6bc;
+  --ink-muted: #938e83;
+  --ink-dim: #625e56;
+  --rule: rgba(242, 239, 233, 0.11);
+  --rule-strong: rgba(242, 239, 233, 0.28);
+  --accent: #00E5FF;
+  --accent-ink: #06131a;
+  --accent-soft: rgba(0, 229, 255, 0.13);
+  --ok: #8aa87a;
+  --ok-soft: rgba(138, 168, 122, 0.14);
+  --amber: #d99b43;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+html[data-theme='paper'] {
+  --bg: #f3efe6;
+  --bg-elevated: #eae4d6;
+  --bg-panel: #fbf9f4;
+  --bg-glass: rgba(243, 239, 230, 0.86);
+  --ink: #121210;
+  --ink-secondary: #35332d;
+  --ink-muted: #5d584e;
+  --ink-dim: #8f897d;
+  --rule: rgba(18, 18, 16, 0.12);
+  --rule-strong: rgba(18, 18, 16, 0.28);
+  --accent: #0E7490;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(14, 116, 144, 0.11);
+  --ok: #366642;
+  --ok-soft: rgba(54, 102, 66, 0.12);
+  --amber: #b37218;
+  --shadow-card: 0 24px 60px rgba(18, 18, 16, 0.12);
+  color-scheme: light;
+}
+
+:root {
+  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --gutter: clamp(1.125rem, 2.8vw, 3.25rem);
+  --max-width: 1440px;
+
+  --text-hero: clamp(3rem, 1.4rem + 6.8vw, 8.75rem);
+  --text-display: clamp(2.1rem, 1.25rem + 3.4vw, 4.75rem);
+  --text-h2: clamp(1.5rem, 1.15rem + 1.4vw, 2.5rem);
+  --text-body: clamp(0.95rem, 0.91rem + 0.22vw, 1.075rem);
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-heavy: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

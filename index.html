@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id" data-theme="ink">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syakirana Aurieli Pasa — SyakiPortofolioV1</title>
+    <meta
+      name="description"
+      content="Portofolio Syakirana Aurieli Pasa — Full Stack Developer dari Universitas Gunadarma yang membangun aplikasi Next.js, TypeScript, Supabase, dan Laravel/PHP."
+    />
+    <meta property="og:title" content="Syakirana Aurieli Pasa — SyakiPortofolioV1" />
+    <meta
+      property="og:description"
+      content="Proyek full-stack: TanyaMateri (AI RAG), SiagaKU (Siaga Banjir Jakarta), Sarga, Kopi Senja (POS Laravel), MatsiGerbangLogika, SaintekFood, dan MyPortoV1."
+    />
+    <meta property="og:type" content="website" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('syaki-theme');
+          if (saved === 'paper' || saved === 'ink') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+          var savedLang = localStorage.getItem('syaki-lang');
+          if (savedLang === 'id' || savedLang === 'en') {
+            document.documentElement.lang = savedLang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

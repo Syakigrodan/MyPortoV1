@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+test-results/
+tsconfig.tsbuildinfo
+.superpowers/
+docs/superpowers/
+docs/CV/
+docs/sertifikat/
