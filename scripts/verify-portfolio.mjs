@@ -75,9 +75,17 @@ function walk(dir, ext) {
   })
 }
 
+function isWebp(path) {
+  if (!existsSync(path)) return false
+  if (statSync(path).size <= 512) return false
+  const b = readFileSync(path)
+  return b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP'
+}
+
 function checkAssets() {
   for (const name of EXPECTED_SCREENSHOTS) {
     check(isPng(join(ROOT, 'public', 'screenshots', name)), `missing or invalid PNG: public/screenshots/${name}`)
+    check(isWebp(join(ROOT, 'public', 'screenshots', name.replace(/\.png$/, '.webp'))), `missing or invalid WebP: public/screenshots/${name.replace(/\.png$/, '.webp')}`)
   }
   const portrait = join(ROOT, 'public', 'portrait.jpg')
   check(
@@ -86,6 +94,7 @@ function checkAssets() {
       readFileSync(portrait).subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])),
     'missing or invalid JPEG: public/portrait.jpg',
   )
+  check(isWebp(join(ROOT, 'public', 'portrait.webp')), 'missing or invalid WebP: public/portrait.webp')
   const strayRootPdfs = readdirSync(join(ROOT, 'public')).filter(
     (name) => name.endsWith('.pdf') && name !== 'CV_Syakirana.pdf',
   )
@@ -102,6 +111,7 @@ function checkAssets() {
   for (const slug of EXPECTED_CERTIFICATES) {
     const pdf = join(ROOT, 'public', 'sertifikat', `${slug}.pdf`)
     const jpg = join(ROOT, 'public', 'sertifikat', `${slug}.jpg`)
+    const webp = join(ROOT, 'public', 'sertifikat', `${slug}.webp`)
     check(existsSync(pdf) && statSync(pdf).size > 1024, `missing or empty certificate PDF: public/sertifikat/${slug}.pdf`)
     check(
       existsSync(jpg) &&
@@ -109,6 +119,7 @@ function checkAssets() {
         readFileSync(jpg).subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])),
       `missing or invalid certificate preview: public/sertifikat/${slug}.jpg`,
     )
+    check(isWebp(webp), `missing or invalid certificate preview: public/sertifikat/${slug}.webp`)
   }
 }
 
@@ -175,14 +186,14 @@ function checkContent() {
   check(!data.includes('benchmarks'), 'benchmarks still present in portfolioData.ts')
   check(!data.includes('liveUrl'), 'liveUrl still present in portfolioData.ts')
 
-  const screenshotRefs = [...data.matchAll(/'(\/screenshots\/[^']+\.png)'/g)].map((m) => m[1])
-  check(screenshotRefs.length === 17, `expected 17 screenshot references, got ${screenshotRefs.length}`)
+  const screenshotRefs = [...data.matchAll(/'(\/screenshots\/[^']+\.webp)'/g)].map((m) => m[1])
+  check(screenshotRefs.length === 17, `expected 17 webp screenshot references, got ${screenshotRefs.length}`)
   for (const ref of screenshotRefs) {
-    check(isPng(join(ROOT, 'public', ref)), `screenshot reference not found: public${ref}`)
+    check(isWebp(join(ROOT, 'public', ref)), `screenshot reference not found: public${ref}`)
   }
 
-  const certRefs = [...data.matchAll(/'(\/sertifikat\/[^']+\.(?:pdf|jpg))'/g)].map((m) => m[1])
-  check(certRefs.length === 14, `expected 14 certificate references, got ${certRefs.length}`)
+  const certRefs = [...data.matchAll(/'(\/sertifikat\/[^']+\.(?:pdf|webp))'/g)].map((m) => m[1])
+  check(certRefs.length === 14, `expected 14 certificate references (pdf+webp), got ${certRefs.length}`)
   for (const ref of certRefs) {
     check(existsSync(join(ROOT, 'public', ref)), `certificate reference not found: public${ref}`)
   }

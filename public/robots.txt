@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://syakigrodan.github.io/MyPortoV1/sitemap.xml

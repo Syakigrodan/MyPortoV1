@@ -161,6 +161,10 @@ export function ArchiveSpotlightTable({ projects, onSelectProject }: ArchiveSpot
             <img
               src={hovered.screenshots[0]}
               alt={`${t('screenshotAlt')} ${hovered.title}`}
+              loading="lazy"
+              decoding="async"
+              width={1440}
+              height={900}
               className="aspect-[16/9] w-full border border-[var(--rule)] bg-[var(--bg-elevated)] object-cover object-top"
             />
           ) : (

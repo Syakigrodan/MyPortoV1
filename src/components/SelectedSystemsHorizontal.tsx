@@ -151,6 +151,9 @@ export function SelectedSystemsHorizontal({
                     src={proj.screenshots[0]}
                     alt={`${t('screenshotAlt')} ${proj.title}`}
                     loading="lazy"
+                    decoding="async"
+                    width={1440}
+                    height={900}
                     className="aspect-[16/9] w-full border border-[var(--rule)] bg-[var(--bg-elevated)] object-cover object-top"
                   />
                 ) : (
@@ -235,6 +238,9 @@ export function SelectedSystemsHorizontal({
                   src={proj.screenshots[0]}
                   alt={`Screenshot ${proj.title}`}
                   loading="lazy"
+                  decoding="async"
+                  width={1440}
+                  height={900}
                   className="mt-3 aspect-[16/9] w-full border border-[var(--rule)] bg-[var(--bg-elevated)] object-cover object-top"
                 />
               ) : (

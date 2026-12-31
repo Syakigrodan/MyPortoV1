@@ -226,7 +226,7 @@ export function StackAndExperienceSection() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-mono-tech text-[10px] text-[var(--accent)]">{h.code}</span>
-                    <span className="text-right font-mono-tech text-[9px] uppercase tracking-[0.1em] text-[var(--ink-dim)]">
+                    <span className="text-right font-mono-tech text-[9px] uppercase tracking-[0.1em] text-[var(--ink-muted)]">
                       {l(h.category)}
                     </span>
                   </div>

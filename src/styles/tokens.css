@@ -7,8 +7,8 @@ html[data-theme='ink'] {
   --bg-glass: rgba(14, 14, 13, 0.82);
   --ink: #f2efe9;
   --ink-secondary: #cbc6bc;
-  --ink-muted: #938e83;
-  --ink-dim: #625e56;
+  --ink-muted: #a7a199;
+  --ink-dim: #8c867d;
   --rule: rgba(242, 239, 233, 0.11);
   --rule-strong: rgba(242, 239, 233, 0.28);
   --accent: #00E5FF;
@@ -28,8 +28,8 @@ html[data-theme='paper'] {
   --bg-glass: rgba(243, 239, 230, 0.86);
   --ink: #121210;
   --ink-secondary: #35332d;
-  --ink-muted: #5d584e;
-  --ink-dim: #8f897d;
+  --ink-muted: #4f4a41;
+  --ink-dim: #6f695f;
   --rule: rgba(18, 18, 16, 0.12);
   --rule-strong: rgba(18, 18, 16, 0.28);
   --accent: #0E7490;

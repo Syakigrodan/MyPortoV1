@@ -147,8 +147,12 @@ export function HeroSection({ theme, ready, onExploreWork, onOpenCv }: HeroSecti
                   </div>
                 ) : (
                   <img
-                    src="/portrait.jpg"
+                    src="/portrait.webp"
                     alt={t('portraitAlt')}
+                    width={800}
+                    height={1000}
+                    decoding="async"
+                    fetchPriority="high"
                     onError={() => setPortraitFailed(true)}
                     className="h-full w-full object-cover object-[50%_12%] scale-[1.06] grayscale contrast-[1.08] transition-all duration-700 hover:grayscale-0 hover:scale-[1.08]"
                   />
