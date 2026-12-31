@@ -100,14 +100,14 @@ node node_modules/@playwright/test/cli.js test --reporter=list
 
 ## CV & Kontak
 
-- **CV:** [`public/CV_Syakirana.pdf`](public/CV_Syakirana.pdf) (belum diperbarui isinya — perbarui berkas ini saat CV baru tersedia)
+- **CV:** [`docs/CV/CV Syaki.pdf`](docs/CV/CV%20Syaki.pdf) → disajikan dari [`public/CV_Syakirana.pdf`](public/CV_Syakirana.pdf) (belum diperbarui isinya; salin ulang berkas ke `public/` saat CV baru tersedia)
 - **GitHub:** [github.com/Syakigrodan](https://github.com/Syakigrodan)
 - **LinkedIn:** [linkedin.com/in/syakirana-aurieli-pasa](https://www.linkedin.com/in/syakirana-aurieli-pasa/)
 - **Email:** `syakirana.2005@gmail.com`
 
 ## Berkas lokal (tidak di-commit)
 
-Arsip asli pribadi di `docs/CV/` dan `docs/sertifikat/` sengaja **tidak diunggah** ke repo. Berkas yang dipakai situs tersedia di `public/CV_Syakirana.pdf` dan `public/sertifikat/`, sementara `docs/screenshots/` berisi tangkapan layar website untuk README ini.
+Arsip PDF asli sertifikat di `docs/sertifikat/` sengaja **tidak diunggah** ke repo (ukurannya ~36 MB dan sudah ada versi terkompresi di `public/sertifikat/`). Berkas CV asli `docs/CV/CV Syaki.pdf` ikut di-commit agar sumbernya tersedia, sementara `docs/screenshots/` berisi tangkapan layar website untuk README ini.
 
 ## Lisensi
 
