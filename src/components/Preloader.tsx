@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLang } from '@/lib/lang'
 
@@ -74,17 +74,17 @@ export function Preloader({ onComplete }: PreloaderProps) {
           className="fixed inset-0 z-[120] flex flex-col justify-between bg-[#0E0E0D] px-6 py-8 text-[#F2EFE9] md:px-12 md:py-10 cursor-pointer select-none"
           aria-label={t('preloaderAria')}
         >
-          <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#938E83]">
+          <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#9A948A]">
             <span>SYAKIRANA AURIELI PASA // PORTFOLIO</span>
             <span>{t('preloaderSkip')}</span>
           </div>
 
           <div className="flex flex-col gap-4">
             <div className="flex items-baseline justify-between border-b border-[rgba(242,239,233,0.14)] pb-4">
-              <span className="font-serif-editorial italic text-2xl md:text-4xl text-[#938E83]">
+              <span className="font-serif-editorial italic text-2xl md:text-4xl text-[#9A948A]">
                 {t('preloaderLoading')}
               </span>
-              <span className="font-display text-6xl font-extrabold tracking-tight tabular-nums md:text-9xl">
+              <span className="font-display text-6xl font-extrabold tracking-tight tabular-nums md:text-9xl min-w-[3.2ch] text-right inline-block">
                 {String(progress).padStart(3, '0')}
               </span>
             </div>
@@ -96,7 +96,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#625E56]">
+          <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#7A746B]">
             <span>NEXT.JS · TYPESCRIPT · LARAVEL · SUPABASE</span>
             <span>6.2088° S, 106.8456° E</span>
           </div>

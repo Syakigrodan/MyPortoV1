@@ -32,7 +32,10 @@ export function App() {
     }
     return 'ink'
   })
-  const [preloaderDone, setPreloaderDone] = useState(false)
+  const [preloaderDone, setPreloaderDone] = useState(() => {
+    if (typeof window === 'undefined') return true
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
