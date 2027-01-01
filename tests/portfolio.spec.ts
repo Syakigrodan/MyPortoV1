@@ -100,7 +100,7 @@ test('logic gate simulator matches truth table for all 7 gates', async ({ page }
   }
 })
 
-test('TanyaMateri flow mode, language toggle, and command palette work as expected', async ({ page }) => {
+test('TanyaMateri flow mode and language toggle work as expected', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: /ALUR TANYAMATERI|TANYAMATERI FLOW/i }).click()
   await expect(page.getByText(/UNGGAH MATERI|UPLOAD MATERIALS/i).first()).toBeVisible()
@@ -114,16 +114,6 @@ test('TanyaMateri flow mode, language toggle, and command palette work as expect
   await page.locator('[data-lang-switch] button', { hasText: 'id' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'id')
   await expect(page.getByRole('button', { name: /TENTANG/i }).first()).toBeVisible()
-
-  await page.keyboard.press('Control+k')
-  const dialog = page.getByRole('dialog')
-  await expect(dialog).toBeVisible()
-  await expect(dialog.getByText(/Buka CV & Resume|Open CV & Resume/i)).toBeVisible()
-  await expect(dialog.getByText(/Buka Ringkasan Profil|Open Profile Summary/i)).toBeVisible()
-  await expect(dialog.getByText(/Download Full-Stack Resume/i)).toHaveCount(0)
-  await expect(dialog.getByText(/Copy Email/i)).toHaveCount(0)
-  await page.keyboard.press('Escape')
-  await expect(dialog).toBeHidden()
 })
 
 test('CV modal shows resume, inline PDF viewer, download/new-tab actions, and back-to-top works', async ({ page }) => {

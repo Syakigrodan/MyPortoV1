@@ -9,19 +9,15 @@ import { Preloader } from './components/Preloader'
 import { MagneticCursor } from './components/MagneticCursor'
 import { TopBar } from './components/TopBar'
 import { HeroSection } from './components/HeroSection'
-import { SelectedSystemsHorizontal } from './components/SelectedSystemsHorizontal'
-import { ArchiveSpotlightTable } from './components/ArchiveSpotlightTable'
+import { PortfolioSection } from './components/PortfolioSection'
 import { EngineeringLabSection } from './components/EngineeringLabSection'
-import { StackAndExperienceSection } from './components/StackAndExperienceSection'
+import { ProcessSection } from './components/ProcessSection'
 import { ContactFooter } from './components/ContactFooter'
 import { ProjectInspectorDrawer } from './components/ProjectInspectorDrawer'
-import { CommandPaletteModal } from './components/CommandPaletteModal'
 import { DossierModal, type CvView } from './components/DossierModal'
 import { BackToTop } from './components/BackToTop'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured)
 
 export function App() {
   useReveal()
@@ -37,7 +33,6 @@ export function App() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
   })
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null)
-  const [paletteOpen, setPaletteOpen] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
   const [resumeView, setResumeView] = useState<CvView>('cv')
   const [activeSection, setActiveSection] = useState('hero')
@@ -48,7 +43,6 @@ export function App() {
     setPreloaderDone(true)
   }, [])
 
-  // Theme persistence
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
       const next = prev === 'ink' ? 'paper' : 'ink'
@@ -62,7 +56,6 @@ export function App() {
     })
   }, [])
 
-  // Synchronized Lenis + GSAP ScrollTrigger engine
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) return
@@ -96,9 +89,8 @@ export function App() {
     }
   }, [])
 
-  // Pause background scroll and prevent double page scrollbar while overlay modal/drawer is open
   useEffect(() => {
-    const locked = Boolean(selectedProject || paletteOpen || resumeOpen)
+    const locked = Boolean(selectedProject || resumeOpen)
     if (locked) {
       lenisRef.current?.stop()
       document.documentElement.style.overflow = 'hidden'
@@ -109,16 +101,11 @@ export function App() {
     return () => {
       document.documentElement.style.overflow = ''
     }
-  }, [selectedProject, paletteOpen, resumeOpen])
+  }, [selectedProject, resumeOpen])
 
-  // Global keyboard shortcuts (Cmd/Ctrl + K)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault()
-        setPaletteOpen((prev) => !prev)
-      } else if (e.key === 'Escape') {
-        setPaletteOpen(false)
+      if (e.key === 'Escape') {
         setSelectedProject(null)
         setResumeOpen(false)
       }
@@ -127,9 +114,8 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  // Track active viewport section
   useEffect(() => {
-    const ids = ['hero', 'work', 'archive', 'lab', 'experience', 'contact']
+    const ids = ['hero', 'about', 'lab', 'portfolio', 'process', 'contact']
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -179,7 +165,6 @@ export function App() {
       <TopBar
         theme={theme}
         onToggleTheme={toggleTheme}
-        onOpenPalette={() => setPaletteOpen(true)}
         onNavigate={scrollToSection}
         activeSection={activeSection}
       />
@@ -188,25 +173,20 @@ export function App() {
         <HeroSection
           theme={theme}
           ready={preloaderDone}
-          onExploreWork={() => scrollToSection('work')}
+          onExploreWork={() => scrollToSection('portfolio')}
           onOpenCv={() => openResume('cv')}
         />
 
         <AboutSection />
 
-        <SelectedSystemsHorizontal
-          projects={FEATURED_PROJECTS}
-          onSelectProject={setSelectedProject}
-        />
-
-        <ArchiveSpotlightTable projects={PROJECTS} onSelectProject={setSelectedProject} />
-
         <EngineeringLabSection />
 
-        <StackAndExperienceSection />
-      </main>
+        <PortfolioSection onSelectProject={setSelectedProject} />
 
-      <ContactFooter onOpenResume={openResume} />
+        <ProcessSection />
+
+        <ContactFooter onOpenResume={openResume} />
+      </main>
 
       {/* Bottom Scroll Progress Hairline */}
       <div
@@ -226,17 +206,6 @@ export function App() {
         allProjects={PROJECTS}
         onClose={() => setSelectedProject(null)}
         onSwitchProject={setSelectedProject}
-      />
-
-      <CommandPaletteModal
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        projects={PROJECTS}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onSelectProject={setSelectedProject}
-        onNavigate={scrollToSection}
-        onOpenResume={openResume}
       />
 
       <DossierModal

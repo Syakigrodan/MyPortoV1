@@ -1101,18 +1101,20 @@ export const HONORS: HonorItem[] = [
     file: '/sertifikat/hackerrank-sql-advanced.pdf',
   },
   {
-    code: 'H—08',
+    code: 'H-08',
     category: {
-      id: 'Workshop',
-      en: 'Workshop',
+      id: 'Workshop A· BEM FIKTI UG',
+      en: 'Workshop A· BEM FIKTI UG',
     },
     title: {
-      id: 'Workshop Data Analyst',
-      en: 'Data Analyst Workshop',
+      id: 'Workshop Data Analyst — Technofair 2025',
+      en: 'Data Analyst Workshop — Technofair 2025',
     },
     detail: {
-      id: 'Technofair 2025.',
-      en: 'Technofair 2025.',
+      id: 'Sertifikat partisipasi Workshop Data Analyst, BEM FIKTI Universitas Gunadarma.',
+      en: 'Data Analyst Workshop participation certificate, BEM FIKTI Universitas Gunadarma.',
     },
+    image: '/sertifikat/workshop-data-analyst-syakirana.webp',
+    file: '/sertifikat/workshop-data-analyst-syakirana.pdf',
   },
 ]

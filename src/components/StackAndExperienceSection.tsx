@@ -8,7 +8,7 @@ export function StackAndExperienceSection() {
   const { t, l } = useLang()
 
   return (
-    <section id="experience" className="border-b border-[var(--rule)] bg-[var(--bg)] py-20 md:py-28">
+    <div id="portfolio-details" className="border-b border-[var(--rule)] bg-[var(--bg)] py-20 md:py-28">
       <div className="editorial-container space-y-24">
         {/* Stack Keahlian */}
         <div id="stack">
@@ -266,6 +266,6 @@ export function StackAndExperienceSection() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

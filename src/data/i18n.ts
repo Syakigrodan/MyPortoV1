@@ -17,11 +17,11 @@ export interface FlowStage {
 export type GateKey = 'AND' | 'OR' | 'NOT' | 'NAND' | 'NOR' | 'XOR' | 'XNOR'
 
 export interface UISchema {
+  navHome: string
   navAbout: string
-  navWork: string
-  navArchive: string
   navLab: string
-  navExperience: string
+  navPortfolio: string
+  navProcess: string
   navContact: string
   navAria: string
   openPaletteAria: string
@@ -151,6 +151,7 @@ export interface UISchema {
   contactTag: string
   contactHeadingStart: string
   contactHeadingItalic: string
+  copyEmail: string
   copiedEmail: string
   exploreGithub: string
   viewCvFooter: string
@@ -178,17 +179,49 @@ export interface UISchema {
   openCvAction: string
   cvPdfTag: string
   dossierAction: string
+  cmdNavHome: string
   cmdNavAbout: string
-  cmdNavWork: string
-  cmdNavArchive: string
   cmdNavLab: string
-  cmdNavExperience: string
+  cmdNavPortfolio: string
+  cmdNavProcess: string
   cmdNavContact: string
   inspectProjects: string
   langAction: string
   langActionTag: string
   dossierTag: string
   themeTag: string
+
+  processTag: string
+  processHeadingStart: string
+  processHeadingItalic: string
+  processStepLabel: string
+  processDesignTitle: string
+  processDesignBody: string
+  processDesignTools: string
+  processBuildTitle: string
+  processBuildBody: string
+  processBuildTools: string
+  processShipTitle: string
+  processShipBody: string
+  processShipTools: string
+  contactEyebrow: string
+  contactIntro: string
+  contactAvailability: string
+  contactEmailLabel: string
+  contactLocationLabel: string
+  contactLocationValue: string
+  contactSocialLabel: string
+  contactNameLabel: string
+  contactNamePlaceholder: string
+  contactEmailFieldLabel: string
+  contactEmailPlaceholder: string
+  contactMessageLabel: string
+  contactMessagePlaceholder: string
+  contactReplyNote: string
+  contactSend: string
+  contactSending: string
+  contactMailFallback: string
+  contactMailSubject: string
 
   dossierCv: string
   resumePdfTab: string
@@ -221,11 +254,11 @@ export type UIStringKey = {
 
 export const UI: Record<Lang, UISchema> = {
   id: {
+    navHome: 'HOME',
     navAbout: 'TENTANG',
-    navWork: 'PROYEK',
-    navArchive: 'DAFTAR',
+    navPortfolio: 'PORTOFOLIO',
     navLab: 'LAB',
-    navExperience: 'PENGALAMAN',
+    navProcess: 'CARA KERJA',
     navContact: 'KONTAK',
     navAria: 'Navigasi utama',
     openPaletteAria: 'Buka palet perintah',
@@ -289,7 +322,7 @@ export const UI: Record<Lang, UISchema> = {
     aboutQuote:
       'Logika memberi arah pada teknologi, teknologi memberi solusi pada manusia, dan solusi yang benar-benar dipakai orang pada akhirnya menghasilkan uang.',
 
-    featuredTag: '01 // Proyek Pilihan',
+    featuredTag: 'PORTOFOLIO // PROYEK PILIHAN',
     featuredHeadingStart: 'Proyek',
     featuredHeadingItalic: 'pilihan',
     prevProject: 'Proyek sebelumnya',
@@ -300,7 +333,7 @@ export const UI: Record<Lang, UISchema> = {
     inspectProject: 'PERIKSA PROYEK',
     screenshotAlt: 'Tangkapan layar',
 
-    archiveTag: '02 // Arsip Lengkap Proyek',
+    archiveTag: 'PORTOFOLIO // ARSIP PROYEK',
     archiveHeadingStart: 'Semua Proyek',
     archiveHeadingItalic: 'terkirim',
     filterAll: 'SEMUA SISTEM',
@@ -309,7 +342,7 @@ export const UI: Record<Lang, UISchema> = {
     filterSystems: 'SISTEM & INFRA',
     cursorInspect: 'PERIKSA',
 
-    labTag: '03 // Lab Rekayasa Interaktif',
+    labTag: '02 // Lab Interaktif',
     labHeadingStart: 'Uji',
     labHeadingItalic: 'mekanismenya',
     modeTerminal: 'CLI SISTEM',
@@ -390,14 +423,14 @@ export const UI: Record<Lang, UISchema> = {
       },
     ],
 
-    stackTag: '04 // Keahlian',
+    stackTag: 'PORTOFOLIO // KEAHLIAN',
     stackHeadingStart: 'Keahlian',
     stackHeadingItalic: 'teknis',
     stackSubtitle: 'Dipakai di kuliah, proyek, magang & organisasi',
     techCount: 'Teknologi',
-    expTag: '05 // Riwayat Pengalaman & Rekam Akademik',
-    expHeadingStart: 'Riwayat',
-    expHeadingItalic: 'pengalaman',
+    expTag: 'PORTOFOLIO // PENGALAMAN & PENDIDIKAN',
+    expHeadingStart: 'Pengalaman &',
+    expHeadingItalic: 'pendidikan',
     visitCompany: 'Kunjungi',
     internshipPhotoCaption: 'Magang di',
     educationLabel: 'PENDIDIKAN',
@@ -408,11 +441,12 @@ export const UI: Record<Lang, UISchema> = {
     noDocument: 'Tanpa dokumen terlampir',
     viewPdf: 'Lihat PDF',
 
-    contactTag: '06 // Kontak',
+    contactTag: '05 // Kontak',
     contactHeadingStart: 'Mari',
     contactHeadingItalic: 'berkolaborasi.',
+    copyEmail: 'Salin email',
     copiedEmail: 'Email tersalin ke papan klip',
-    exploreGithub: 'Jelajahi GitHub / Syakigrodan',
+    exploreGithub: 'Buka GitHub',
     viewCvFooter: 'Lihat CV',
 
     drawerPrev: 'Sebelumnya',
@@ -438,17 +472,54 @@ export const UI: Record<Lang, UISchema> = {
     openCvAction: 'Buka CV & Resume',
     cvPdfTag: 'CV',
     dossierAction: 'Buka Ringkasan Profil',
+    cmdNavHome: '00 Home',
     cmdNavAbout: '01 Tentang',
-    cmdNavWork: '02 Proyek',
-    cmdNavArchive: '03 Daftar',
-    cmdNavLab: '04 Lab',
-    cmdNavExperience: '05 Pengalaman',
-    cmdNavContact: '06 Kontak',
+    cmdNavLab: '02 Lab',
+    cmdNavPortfolio: '03 Portofolio',
+    cmdNavProcess: '04 Cara Kerja',
+    cmdNavContact: '05 Kontak',
     inspectProjects: 'PERIKSA PROYEK',
     langAction: 'Ganti Bahasa',
     langActionTag: 'BAHASA',
     dossierTag: 'RINGKASAN',
     themeTag: 'TEMA',
+
+    processTag: '04 // Cara Kerja',
+    processHeadingStart: 'Rancang. Bangun.',
+    processHeadingItalic: 'Rilis.',
+    processStepLabel: 'Langkah',
+    processDesignTitle: 'Desain',
+    processDesignBody:
+      'Saya mulai dengan memahami tujuan dan penggunanya, lalu menuangkannya ke wireframe dan tampilan yang rapi di Figma sebelum menulis kode.',
+    processDesignTools: 'Figma',
+    processBuildTitle: 'Bangun',
+    processBuildBody:
+      'Saya mengubah desain menjadi website yang cepat dan responsif, dari tampilan yang dipakai pengguna sampai back end di baliknya.',
+    processBuildTools: 'React · Next.js · Tailwind · Laravel',
+    processShipTitle: 'Rilis',
+    processShipBody:
+      'Saya menghubungkan database, menguji setiap alur, lalu menayangkan website, dan terus memperbaikinya setelah rilis.',
+    processShipTools: 'MySQL · Supabase · Git · GitHub',
+
+    contactEyebrow: '05 // Hubungi Saya',
+    contactIntro:
+      'Baik untuk lowongan kerja, proyek freelance, maupun kolaborasi, mari berdiskusi.',
+    contactAvailability: 'Terbuka untuk freelance, kolaborasi & lowongan kerja',
+    contactEmailLabel: 'Email',
+    contactLocationLabel: 'Lokasi',
+    contactLocationValue: 'Depok, Indonesia · Bisa remote',
+    contactSocialLabel: 'Terhubung dengan saya',
+    contactNameLabel: 'Nama',
+    contactNamePlaceholder: 'Nama kamu',
+    contactEmailFieldLabel: 'Email',
+    contactEmailPlaceholder: 'kamu@email.com',
+    contactMessageLabel: 'Pesan',
+    contactMessagePlaceholder: 'Tulis pesan di sini...',
+    contactReplyNote: 'Biasanya saya membalas dalam 24 jam.',
+    contactSend: 'Kirim pesan',
+    contactSending: 'Membuka email...',
+    contactMailFallback: 'Kalau aplikasi email tidak terbuka otomatis, kirim langsung ke',
+    contactMailSubject: 'Halo Syakirana — dari portofolio',
 
     dossierCv: 'Lihat CV',
     resumePdfTab: 'Resume PDF',
@@ -475,11 +546,11 @@ export const UI: Record<Lang, UISchema> = {
     zoomClose: 'Tutup',
   },
   en: {
+    navHome: 'HOME',
     navAbout: 'ABOUT',
-    navWork: 'WORK',
-    navArchive: 'INDEX',
+    navPortfolio: 'PORTFOLIO',
     navLab: 'LAB',
-    navExperience: 'EXPERIENCE',
+    navProcess: 'PROCESS',
     navContact: 'CONTACT',
     navAria: 'Primary sections',
     openPaletteAria: 'Open command palette',
@@ -543,7 +614,7 @@ export const UI: Record<Lang, UISchema> = {
     aboutQuote:
       'Logic gives technology direction, technology gives people solutions, and solutions people actually use eventually turn into income.',
 
-    featuredTag: '01 // Selected Projects',
+    featuredTag: 'PORTFOLIO // SELECTED PROJECTS',
     featuredHeadingStart: 'Selected',
     featuredHeadingItalic: 'work',
     prevProject: 'Previous project',
@@ -554,7 +625,7 @@ export const UI: Record<Lang, UISchema> = {
     inspectProject: 'INSPECT PROJECT',
     screenshotAlt: 'Screenshot',
 
-    archiveTag: '02 // Complete Engineering Archive',
+    archiveTag: 'PORTFOLIO // PROJECT ARCHIVE',
     archiveHeadingStart: 'All Shipped',
     archiveHeadingItalic: 'builds',
     filterAll: 'ALL SYSTEMS',
@@ -563,7 +634,7 @@ export const UI: Record<Lang, UISchema> = {
     filterSystems: 'SYSTEMS & INFRA',
     cursorInspect: 'INSPECT',
 
-    labTag: '03 // Interactive Engineering Lab',
+    labTag: '02 // Interactive Lab',
     labHeadingStart: 'Test the',
     labHeadingItalic: 'mechanics',
     modeTerminal: 'SYSTEM CLI',
@@ -644,14 +715,14 @@ export const UI: Record<Lang, UISchema> = {
       },
     ],
 
-    stackTag: '04 // Skills',
+    stackTag: 'PORTFOLIO // SKILLS',
     stackHeadingStart: 'Technical',
     stackHeadingItalic: 'skills',
     stackSubtitle: 'Used in coursework, projects, internships & organization',
     techCount: 'Technologies',
-    expTag: '05 // Experience & Academic Record',
-    expHeadingStart: 'Experience',
-    expHeadingItalic: 'ledger',
+    expTag: 'PORTFOLIO // EXPERIENCE & EDUCATION',
+    expHeadingStart: 'Experience &',
+    expHeadingItalic: 'education',
     visitCompany: 'Visit',
     internshipPhotoCaption: 'Internship at',
     educationLabel: 'EDUCATION',
@@ -662,11 +733,12 @@ export const UI: Record<Lang, UISchema> = {
     noDocument: 'No document attached',
     viewPdf: 'View PDF',
 
-    contactTag: '06 // Contact',
+    contactTag: '05 // Contact',
     contactHeadingStart: 'Let us',
     contactHeadingItalic: 'collaborate.',
+    copyEmail: 'Copy email',
     copiedEmail: 'Email copied to clipboard',
-    exploreGithub: 'Explore GitHub / Syakigrodan',
+    exploreGithub: 'Open GitHub',
     viewCvFooter: 'View CV',
 
     drawerPrev: 'Previous',
@@ -692,17 +764,54 @@ export const UI: Record<Lang, UISchema> = {
     openCvAction: 'Open CV & Resume',
     cvPdfTag: 'CV',
     dossierAction: 'Open Profile Summary',
+    cmdNavHome: '00 Home',
     cmdNavAbout: '01 About',
-    cmdNavWork: '02 Work',
-    cmdNavArchive: '03 Index',
-    cmdNavLab: '04 Lab',
-    cmdNavExperience: '05 Experience',
-    cmdNavContact: '06 Contact',
+    cmdNavLab: '02 Lab',
+    cmdNavPortfolio: '03 Portfolio',
+    cmdNavProcess: '04 Process',
+    cmdNavContact: '05 Contact',
     inspectProjects: 'INSPECT PROJECTS',
     langAction: 'Switch Language',
     langActionTag: 'LANGUAGE',
     dossierTag: 'SUMMARY',
     themeTag: 'THEME',
+
+    processTag: '04 // How I Work',
+    processHeadingStart: 'Design. Build.',
+    processHeadingItalic: 'Ship.',
+    processStepLabel: 'Step',
+    processDesignTitle: 'Design',
+    processDesignBody:
+      'I start by understanding the goal and the people using it, then translate that into wireframes and a clean interface in Figma before writing code.',
+    processDesignTools: 'Figma',
+    processBuildTitle: 'Build',
+    processBuildBody:
+      'I turn the design into a fast, responsive website, from the interface people use to the back end behind it.',
+    processBuildTools: 'React · Next.js · Tailwind · Laravel',
+    processShipTitle: 'Ship',
+    processShipBody:
+      'I connect the database, test every flow, then launch the site and keep refining it after release.',
+    processShipTools: 'MySQL · Supabase · Git · GitHub',
+
+    contactEyebrow: '05 // Get in Touch',
+    contactIntro:
+      'Whether it is a job opening, a freelance project, or a collaboration, let us talk.',
+    contactAvailability: 'Open for freelance, collaboration & job opportunities',
+    contactEmailLabel: 'Email',
+    contactLocationLabel: 'Location',
+    contactLocationValue: 'Depok, Indonesia · Remote-friendly',
+    contactSocialLabel: 'Connect with me',
+    contactNameLabel: 'Name',
+    contactNamePlaceholder: 'Your name',
+    contactEmailFieldLabel: 'Email',
+    contactEmailPlaceholder: 'you@email.com',
+    contactMessageLabel: 'Message',
+    contactMessagePlaceholder: 'Write your message here...',
+    contactReplyNote: 'I usually reply within 24 hours.',
+    contactSend: 'Send message',
+    contactSending: 'Opening email...',
+    contactMailFallback: 'If your mail app does not open, email me directly at',
+    contactMailSubject: 'Hello Syakirana — from your portfolio',
 
     dossierCv: 'View CV',
     resumePdfTab: 'Resume PDF',

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Command, Moon, Sun, Volume2, VolumeX } from 'lucide-react'
+﻿import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Moon, Sun, Volume2, VolumeX } from 'lucide-react'
 import { PROFILE } from '@/data/portfolioData'
 import { tactileSound } from '@/lib/sound'
 import { useLang } from '@/lib/lang'
@@ -7,30 +7,31 @@ import { useLang } from '@/lib/lang'
 interface TopBarProps {
   theme: 'ink' | 'paper'
   onToggleTheme: () => void
-  onOpenPalette: () => void
   onNavigate: (sectionId: string) => void
   activeSection: string
 }
 
 const NAV_ITEMS = [
+  { id: 'hero', num: '00', key: 'navHome' as const },
   { id: 'about', num: '01', key: 'navAbout' as const },
-  { id: 'work', num: '02', key: 'navWork' as const },
-  { id: 'archive', num: '03', key: 'navArchive' as const },
-  { id: 'lab', num: '04', key: 'navLab' as const },
-  { id: 'experience', num: '05', key: 'navExperience' as const },
-  { id: 'contact', num: '06', key: 'navContact' as const },
+  { id: 'lab', num: '02', key: 'navLab' as const },
+  { id: 'portfolio', num: '03', key: 'navPortfolio' as const },
+  { id: 'process', num: '04', key: 'navProcess' as const },
+  { id: 'contact', num: '05', key: 'navContact' as const },
 ]
 
 export function TopBar({
   theme,
   onToggleTheme,
-  onOpenPalette,
   onNavigate,
   activeSection,
 }: TopBarProps) {
   const { t, lang, setLang } = useLang()
   const [wibClock, setWibClock] = useState('')
   const [soundOn, setSoundOn] = useState(false)
+  const navRef = useRef<HTMLElement | null>(null)
+  const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false })
 
   useEffect(() => {
     const updateClock = () => {
@@ -51,6 +52,26 @@ export function TopBar({
     const id = window.setInterval(updateClock, 1000)
     return () => window.clearInterval(id)
   }, [])
+
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      const nav = navRef.current
+      const activeEl = itemRefs.current[activeSection]
+      if (!nav || !activeEl) return
+      const navRect = nav.getBoundingClientRect()
+      const rect = activeEl.getBoundingClientRect()
+      // align underline to the text area (with horizontal padding)
+      const inset = 10
+      setIndicator({
+        left: rect.left - navRect.left + inset,
+        width: Math.max(0, rect.width - inset * 2),
+        ready: true,
+      })
+    }
+    updateIndicator()
+    window.addEventListener('resize', updateIndicator)
+    return () => window.removeEventListener('resize', updateIndicator)
+  }, [activeSection, lang])
 
   const toggleSound = () => {
     const next = !soundOn
@@ -86,18 +107,21 @@ export function TopBar({
         </button>
 
         {/* Center Editorial Navigation */}
-        <nav aria-label={t('navAria')} className="hidden xl:flex items-center gap-1">
+        <nav ref={navRef} aria-label={t('navAria')} className="relative hidden xl:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id
             return (
               <button
                 key={item.id}
+                ref={(el) => {
+                  itemRefs.current[item.id] = el
+                }}
                 type="button"
                 onClick={() => {
                   tactileSound.playTick(840)
                   onNavigate(item.id)
                 }}
-                className={`relative px-2.5 py-1.5 font-mono-tech text-[11px] tracking-[0.14em] transition-colors ${
+                className={`relative px-2.5 py-1.5 font-mono-tech text-[11px] tracking-[0.14em] transition-colors duration-300 ${
                   isActive
                     ? 'text-[var(--ink)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -105,12 +129,18 @@ export function TopBar({
               >
                 <span className="mr-1.5 text-[var(--accent)]">{item.num}</span>
                 {t(item.key)}
-                {isActive && (
-                  <span className="absolute inset-x-2.5 -bottom-[1px] h-[2px] bg-[var(--accent)]" />
-                )}
               </button>
             )
           })}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 h-[2px] bg-[var(--accent)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              width: indicator.width,
+              transform: `translateX(${indicator.left}px)`,
+              opacity: indicator.ready ? 1 : 0,
+            }}
+          />
         </nav>
 
         {/* Right Controls */}
@@ -142,20 +172,6 @@ export function TopBar({
               </button>
             ))}
           </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              tactileSound.playClick()
-              onOpenPalette()
-            }}
-            data-cursor="CMD"
-            className="inline-flex items-center gap-1.5 border border-[var(--rule-strong)] bg-[var(--bg-panel)] px-2.5 py-1.5 font-mono-tech text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
-            aria-label={t('openPaletteAria')}
-          >
-            <Command className="h-3.5 w-3.5 text-[var(--accent)]" />
-            <span className="hidden md:inline">K</span>
-          </button>
 
           <button
             type="button"

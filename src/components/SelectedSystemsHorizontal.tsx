@@ -17,7 +17,7 @@ export function SelectedSystemsHorizontal({
   projects,
   onSelectProject,
 }: SelectedSystemsHorizontalProps) {
-  const wrapperRef = useRef<HTMLElement | null>(null)
+  const wrapperRef = useRef<HTMLDivElement | null>(null)
   const trackRef = useRef<HTMLDivElement | null>(null)
   const mobileRailRef = useRef<HTMLDivElement | null>(null)
   const [activeIdx, setActiveIdx] = useState(0)
@@ -68,8 +68,7 @@ export function SelectedSystemsHorizontal({
   }
 
   return (
-    <section
-      id="work"
+    <div
       ref={wrapperRef}
       className="relative border-b border-[var(--rule)] bg-[var(--bg)] py-16 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-20 overflow-hidden"
     >
@@ -261,6 +260,6 @@ export function SelectedSystemsHorizontal({
           </article>
         ))}
       </div>
-    </section>
+    </div>
   )
 }

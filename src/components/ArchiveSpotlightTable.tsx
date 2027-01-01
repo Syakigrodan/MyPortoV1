@@ -31,8 +31,8 @@ export function ArchiveSpotlightTable({ projects, onSelectProject }: ArchiveSpot
     f === 'all' ? projects.length : projects.filter((p) => p.tags.includes(f)).length
 
   return (
-    <section
-      id="archive"
+    <div
+      id="portfolio-archive"
       className="relative border-b border-[var(--rule)] bg-[var(--bg)] py-20 md:py-28"
       onMouseMove={(e) => setCursorXY({ x: e.clientX, y: e.clientY })}
     >
@@ -179,6 +179,6 @@ export function ArchiveSpotlightTable({ projects, onSelectProject }: ArchiveSpot
           <p className="mt-1 text-xs text-[var(--ink-muted)] line-clamp-2">{l(hovered.heroMetricLabel)}</p>
         </div>
       )}
-    </section>
+    </div>
   )
 }

@@ -33,6 +33,7 @@ const EXPECTED_CERTIFICATES = [
   'hackerrank-frontend-developer-react',
   'hackerrank-angular-intermediate',
   'hackerrank-sql-advanced',
+  'workshop-data-analyst-syakirana',
 ]
 
 const FORBIDDEN_SUBSTRINGS = [
@@ -193,7 +194,7 @@ function checkContent() {
   }
 
   const certRefs = [...data.matchAll(/'(\/sertifikat\/[^']+\.(?:pdf|webp))'/g)].map((m) => m[1])
-  check(certRefs.length === 14, `expected 14 certificate references (pdf+webp), got ${certRefs.length}`)
+  check(certRefs.length === 16, `expected 16 certificate references (pdf+webp), got ${certRefs.length}`)
   for (const ref of certRefs) {
     check(existsSync(join(ROOT, 'public', ref)), `certificate reference not found: public${ref}`)
   }
