@@ -31,7 +31,7 @@ Navigasi utama: **Home · About · Lab · Portofolio · Cara Kerja · Kontak** (
 | --- | --- |
 | **Dual Physical Theme** | Carbon Ink (`#0E0E0D`) & Archival Paper (`#F3EFE6`) + aksen Cyan (`#00E5FF`), tersimpan sebelum render pertama lewat preload script. |
 | **Bahasa Indonesia / English** | Sakelar `ID / EN` di bilah atas; pilihan tersimpan (`syaki-lang`), default Bahasa Indonesia, `<html lang>` ikut sinkron. |
-| **7 Proyek Asli** | `TanyaMateri`, `SiagaKU` ([Zilfs/SiagaKU](https://github.com/Zilfs/SiagaKU), peran Backend & Data), `Sarga`, `Kopi Senja`, `MatsiGerbangLogika` (5 unggulan), plus `SaintekFood` ([Syakigrodan/SaintekFood](https://github.com/Syakigrodan/SaintekFood)) & `MyPortoV1` ([Syakigrodan/MyPortoV1](https://github.com/Syakigrodan/MyPortoV1)) di arsip — dilengkapi screenshot asli. |
+| **6 Proyek Asli** | `TanyaMateri`, `SiagaKU` ([Zilfs/SiagaKU](https://github.com/Zilfs/SiagaKU), peran Backend & Data), `Sarga`, `Kopi Senja`, `MatsiGerbangLogika` (5 unggulan), plus `SaintekFood` ([Syakigrodan/SaintekFood](https://github.com/Syakigrodan/SaintekFood)) di arsip — dilengkapi screenshot asli. |
 | **Project Inspector** | Detail problem/solution, metrik, galeri screenshot, tahap alur kerja, dan keputusan teknis; navigasi antar proyek. |
 | **Keahlian & Riwayat** | 32 teknologi (Bahasa Pemrograman, Framework & Library, Database & Alat); magang Web Developer di PT Adhimatrama (Tebet) & PT Morena Rent (Alternatif Cibubur); **Staff Biro TI — Departemen Media & Komunikasi, BEM FIKTI UG**. |
 | **Galeri Sertifikasi** | 8 entri (`H-01`–`H-08`) dengan 8 PDF sertifikat di `public/sertifikat` + pratinjau/zoom; termasuk Workshop Data Analyst (Technofair 2025, BEM FIKTI UG) dan BNSP Asisten Pemrogram Junior (SMK Prestasi Prima, LSP SMKN 24 Jakarta). |

@@ -170,7 +170,7 @@ function checkContent() {
     data.indexOf('export const EXPERIENCES'),
   )
   const roles = projectsBlock.match(/role:\s*\{\s*id:\s*'Full-Stack Developer'/g) ?? []
-  check(roles.length === 5, `expected 5 Full-Stack Developer roles, got ${roles.length}`)
+  check(roles.length === 4, `expected 4 Full-Stack Developer roles, got ${roles.length}`)
   check(data.includes('BEM FIKTI UG'), 'BEM FIKTI UG experience missing')
   check(data.includes('Information Technology Bureau'), 'BEM IT Bureau role missing')
   check(data.includes('Media & Communication Department'), 'BEM Media & Communication Department role missing')

@@ -638,185 +638,105 @@ export const PROJECTS: ProjectCaseStudy[] = [
     index: '06',
     title: 'SaintekFood',
     subtitle: {
-      id: 'Katalog Kuliner Statis · HTML · Bootstrap · jQuery · SCSS',
-      en: 'Static Culinary Catalog · HTML · Bootstrap · jQuery · SCSS',
+      id: 'Website Promosi & Pemesanan Kuliner · HTML5 · Bootstrap · jQuery · WhatsApp API',
+      en: 'Culinary Promotion & Order Website · HTML5 · Bootstrap · jQuery · WhatsApp API',
     },
-    year: '2022 — 2023',
+    year: '2023',
     role: { id: 'Full-Stack Developer', en: 'Full-Stack Developer' },
     category: 'fullstack',
     tags: ['fullstack'],
     featured: false,
-    heroMetric: { id: '5 Halaman', en: '5 Pages' },
+    heroMetric: { id: 'WhatsApp Order', en: 'WhatsApp Order' },
     heroMetricLabel: {
-      id: 'Index · Menu · About · Book · We Are',
-      en: 'Index · Menu · About · Book · We Are',
+      id: 'Sate Taichan & Sate Buah Coklat (Sizzling Duo)',
+      en: 'Taichan & Chocolate Fruit Satay (Sizzling Duo)',
     },
     summary: {
-      id: 'Website katalog kuliner statis dengan lima halaman (index, menu, about, book, dan we are) yang dibangun dengan HTML, Bootstrap, jQuery, dan SCSS.',
-      en: 'A static culinary catalog website with five pages (index, menu, about, book, and we are) built with HTML, Bootstrap, jQuery, and SCSS.',
+      id: 'Website promosi dan pemesanan kuliner "Sizzling Duo" karya kolaborasi kelas XII RPL x XII IPS 3 SMK Saintek Prestasi Prima, menampilkan katalog menu terfilter, testimoni pelanggan, serta form order otomatis ke WhatsApp.',
+      en: 'Culinary promotion and ordering website for "Sizzling Duo" by XII RPL x XII IPS 3 SMK Saintek Prestasi Prima, featuring a filtered menu catalog, testimonials, and automated WhatsApp order form.',
     },
     problem: {
-      id: 'Informasi menu dan pemesanan makanan belum tersedia dalam satu situs yang rapi dan mudah dijelajahi di berbagai ukuran layar.',
-      en: 'Menu information and food ordering were not available in one tidy site that is easy to browse across screen sizes.',
+      id: 'Usaha kuliner kolaborasi sekolah membutuhkan situs web promosi menu dan pemesanan praktis tanpa menggunakan backend atau infrastruktur server yang rumit.',
+      en: 'A school collaborative culinary venture needed a promotional website and practical ordering system without using a backend or complex server infrastructure.',
     },
     solution: {
-      id: 'Menyusun lima halaman informasi dan katalog dengan tata letak responsif Bootstrap, interaksi ringan jQuery, serta gaya yang terkelola lewat SCSS.',
-      en: 'Assembled five informational and catalog pages with responsive Bootstrap layouts, light jQuery interactions, and styles managed through SCSS.',
+      id: 'Mengembangkan situs web responsif 5 halaman (index, menu, about, book, weare) dengan Bootstrap, filter katalog dinamis berbasis Isotope, slider testimoni Owl Carousel, serta form order yang otomatis memformat rincian pesanan dan pilihan metode pembayaran (GoPay, Dana, ShopeePay) ke WhatsApp Click-to-Chat API.',
+      en: 'Developed a 5-page responsive website (index, menu, about, book, weare) with Bootstrap, Isotope dynamic menu filtering, Owl Carousel testimonials, and an order form auto-formatting order details and payment options (GoPay, Dana, ShopeePay) into WhatsApp Click-to-Chat API.',
     },
-    stack: ['HTML', 'Bootstrap', 'jQuery', 'SCSS'],
+    stack: ['HTML5', 'Bootstrap', 'jQuery', 'Isotope', 'Owl Carousel', 'WhatsApp API'],
     metrics: [
       {
         label: { id: 'Halaman', en: 'Pages' },
-        value: { id: '5', en: '5' },
+        value: { id: '5 Halaman', en: '5 Pages' },
         note: {
-          id: 'Index, menu, about, book, we are',
-          en: 'Index, menu, about, book, we are',
+          id: 'index, menu, about, book, weare',
+          en: 'index, menu, about, book, weare',
         },
       },
       {
-        label: { id: 'Tata Letak', en: 'Layout' },
-        value: { id: 'Responsif', en: 'Responsive' },
+        label: { id: 'Pemesanan', en: 'Ordering' },
+        value: { id: 'WhatsApp API', en: 'WhatsApp API' },
         note: {
-          id: 'Grid dan komponen Bootstrap',
-          en: 'Bootstrap grid and components',
+          id: 'Format otomatis ke wa.me dengan rincian bayar',
+          en: 'Auto-formatted to wa.me with payment details',
         },
       },
       {
-        label: { id: 'Styling', en: 'Styling' },
-        value: { id: 'SCSS', en: 'SCSS' },
+        label: { id: 'Kolaborasi', en: 'Collaboration' },
+        value: { id: 'XII RPL x IPS 3', en: 'XII RPL x IPS 3' },
         note: {
-          id: 'Gaya terstruktur yang dapat dipakai ulang',
-          en: 'Structured, reusable styles',
+          id: 'SMK Saintek Prestasi Prima',
+          en: 'SMK Saintek Prestasi Prima',
         },
       },
     ],
     pipeline: [
       {
         id: 'catalog',
-        stage: { id: '01 · KATALOG & INFORMASI', en: '01 · CATALOG & INFORMATION' },
-        tech: 'HTML · Bootstrap',
+        stage: { id: '01 · KATALOG & STRUCTURING', en: '01 · CATALOG & STRUCTURING' },
+        tech: 'HTML5 · Bootstrap · CSS3',
         detail: {
-          id: 'Halaman index, menu, about, dan we are menyajikan daftar menu serta profil.',
-          en: 'Index, menu, about, and we are pages present the menu list and profile.',
+          id: 'Menyusun halaman index, menu, about, book, dan weare dengan grid responsif Bootstrap dan navigasi intuitif.',
+          en: 'Structured index, menu, about, book, and weare pages with Bootstrap responsive grid and intuitive navigation.',
         },
       },
       {
         id: 'interaction',
-        stage: { id: '02 · INTERAKSI & GAYA', en: '02 · INTERACTION & STYLING' },
-        tech: 'jQuery · SCSS',
+        stage: { id: '02 · FILTER & INTERAKSI', en: '02 · FILTERING & INTERACTION' },
+        tech: 'jQuery · Isotope · Owl Carousel',
         detail: {
-          id: 'Interaksi ringan pada halaman book dan gaya konsisten di seluruh halaman.',
-          en: 'Light interactions on the book page and consistent styling across all pages.',
+          id: 'Menerapkan filter kategori menu Sate Taichan dan Sate Buah via Isotope serta carousel testimoni pelanggan.',
+          en: 'Implemented Isotope menu category filter for Taichan and Fruit satay plus Owl Carousel testimonials.',
+        },
+      },
+      {
+        id: 'checkout',
+        stage: { id: '03 · INTEGRASI WHATSAPP', en: '03 · WHATSAPP INTEGRATION' },
+        tech: 'JavaScript · wa.me API',
+        detail: {
+          id: 'Merangkai input form pesanan, jumlah, dan pilihan e-wallet menjadi string terenkode yang membuka tautan WhatsApp toko secara langsung.',
+          en: 'Encoded order items, quantities, and e-wallet choices into a structured string opening direct shop WhatsApp link.',
         },
       },
     ],
     engineeringDecisions: [
       {
-        title: { id: 'Halaman Statis Terpisah', en: 'Separate Static Pages' },
+        title: { id: 'Pemesanan WhatsApp Tanpa Backend', en: 'Direct WhatsApp Ordering (No Backend)' },
         decision: {
-          id: 'Pemisahan tiap halaman memudahkan pemeliharaan konten katalog tanpa backend.',
-          en: 'Separating each page makes catalog content easy to maintain without a backend.',
+          id: 'Menggunakan API wa.me untuk memproses checkout dari browser langsung ke nomor WhatsApp penjual tanpa perlu infrastruktur database.',
+          en: 'Used wa.me API to process checkout directly from client browser to seller WhatsApp without database infrastructure.',
+        },
+      },
+      {
+        title: { id: 'Filter Katalog Dinamis dengan Isotope', en: 'Dynamic Catalog Filtering with Isotope' },
+        decision: {
+          id: 'Mengintegrasikan pustaka Isotope agar pengunjung dapat memfilter kategori produk secara cepat tanpa perlu me-load ulang halaman.',
+          en: 'Integrated Isotope library allowing visitors to filter product categories quickly without page reloads.',
         },
       },
     ],
     screenshots: [],
     githubUrl: 'https://github.com/Syakigrodan/SaintekFood',
-  },
-  {
-    id: 'my-porto-v1',
-    index: '07',
-    title: 'MyPortoV1',
-    subtitle: {
-      id: 'Portofolio Interaktif · React 19 · TypeScript',
-      en: 'Interactive Portfolio · React 19 · TypeScript',
-    },
-    year: '2026',
-    role: { id: 'Full-Stack Developer', en: 'Full-Stack Developer' },
-    category: 'fullstack',
-    tags: ['fullstack'],
-    featured: false,
-    heroMetric: { id: 'React 19 / TS', en: 'React 19 / TS' },
-    heroMetricLabel: {
-      id: 'Portofolio Pribadi',
-      en: 'Personal Portfolio',
-    },
-    summary: {
-      id: 'Portofolio pribadi ini sendiri: situs editorial interaktif dengan dual tema, sakelar Indonesia/Inggris, lab rekayasa, galeri sertifikasi, dan modal CV.',
-      en: 'This very portfolio: an interactive editorial site with dual themes, Indonesian/English switch, engineering lab, certificate gallery, and CV modal.',
-    },
-    problem: {
-      id: 'Membutuhkan satu wadah untuk menampilkan seluruh proyek, pengalaman, sertifikat, dan CV secara rapi sekaligus terasa khas, bukan sekadar daftar statis.',
-      en: 'Needed one place to present all projects, experience, certificates, and CV cleanly with a distinct identity rather than a static list.',
-    },
-    solution: {
-      id: 'Dibangun dengan React 19, TypeScript strict, Tailwind CSS v4, GSAP/ScrollTrigger, dan Lenis; seluruh konten bilingual dipusatkan dalam satu modul data.',
-      en: 'Built with React 19, strict TypeScript, Tailwind CSS v4, GSAP/ScrollTrigger, and Lenis; all bilingual content is centralized in one data module.',
-    },
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Lenis'],
-    metrics: [
-      {
-        label: { id: 'Tema', en: 'Themes' },
-        value: { id: 'Ink / Paper', en: 'Ink / Paper' },
-        note: {
-          id: 'Diterapkan sebelum render pertama',
-          en: 'Applied before first paint',
-        },
-      },
-      {
-        label: { id: 'Bahasa', en: 'Languages' },
-        value: { id: 'ID / EN', en: 'ID / EN' },
-        note: {
-          id: 'Sakelar dengan preferensi tersimpan',
-          en: 'Switcher with persisted preference',
-        },
-      },
-      {
-        label: { id: 'Fitur', en: 'Features' },
-        value: { id: 'Lab + CV', en: 'Lab + CV' },
-        note: {
-          id: 'Terminal diagnostik, modal CV & Command Palette',
-          en: 'Diagnostic shell, CV modal & Command Palette',
-        },
-      },
-    ],
-    pipeline: [
-      {
-        id: 'data',
-        stage: { id: '01 · DATA', en: '01 · DATA' },
-        tech: 'TypeScript',
-        detail: {
-          id: 'Seluruh proyek, pengalaman, sertifikat, dan terjemahan diolah dari satu sumber data.',
-          en: 'All projects, experience, certificates, and translations come from a single data source.',
-        },
-      },
-      {
-        id: 'motion',
-        stage: { id: '02 · MOTION', en: '02 · MOTION' },
-        tech: 'GSAP + Lenis',
-        detail: {
-          id: 'Scroll halus tersinkron dengan ScrollTrigger dan animasi reveal yang menghormati reduced motion.',
-          en: 'Smooth scroll synced with ScrollTrigger and reveal animations respecting reduced motion.',
-        },
-      },
-    ],
-    engineeringDecisions: [
-      {
-        title: { id: 'Tema & Bahasa', en: 'Theme & Language' },
-        decision: {
-          id: 'Preload script menyetel tema dan bahasa sebelum React mount agar tidak ada flash, dengan preferensi tersimpan di localStorage.',
-          en: 'A preload script applies theme and language before React mounts to avoid flashing, with preferences persisted in localStorage.',
-        },
-      },
-      {
-        title: { id: 'Aksesibilitas', en: 'Accessibility' },
-        decision: {
-          id: 'Reduced motion, navigasi keyboard, Command Palette (Cmd/Ctrl + K), dan kontras kedua tema dijaga konsisten.',
-          en: 'Reduced motion, keyboard navigation, Command Palette (Cmd/Ctrl + K), and contrast across both themes are maintained.',
-        },
-      },
-    ],
-    screenshots: [],
-    githubUrl: 'https://github.com/Syakigrodan/MyPortoV1',
   },
 ]
 

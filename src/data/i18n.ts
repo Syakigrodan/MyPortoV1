@@ -315,7 +315,7 @@ export const UI: Record<Lang, UISchema> = {
       'Staff Biro TI · Departemen Media & Komunikasi, BEM FIKTI UG (Des 2026 — sekarang)',
     factProjects: 'Proyek',
     factProjectsValue:
-      '7 proyek di GitHub · 5 unggulan: TanyaMateri, SiagaKU, Sarga, Kopi Senja, MatsiGerbangLogika',
+      '6 proyek di GitHub · 5 unggulan: TanyaMateri, SiagaKU, Sarga, Kopi Senja, MatsiGerbangLogika',
     factLanguages: 'Bahasa',
     factLanguagesValue: 'Indonesia (aktif), Inggris (dasar untuk kerja)',
     aboutQuoteTag: 'CATATAN PRIBADI',
@@ -607,7 +607,7 @@ export const UI: Record<Lang, UISchema> = {
       'IT Bureau Staff · Media & Communication Dept., BEM FIKTI UG (Dec 2026 — present)',
     factProjects: 'Projects',
     factProjectsValue:
-      '7 projects on GitHub · 5 featured: TanyaMateri, SiagaKU, Sarga, Kopi Senja, MatsiGerbangLogika',
+      '6 projects on GitHub · 5 featured: TanyaMateri, SiagaKU, Sarga, Kopi Senja, MatsiGerbangLogika',
     factLanguages: 'Languages',
     factLanguagesValue: 'Indonesian (native), English (working basics)',
     aboutQuoteTag: 'PERSONAL NOTE',
