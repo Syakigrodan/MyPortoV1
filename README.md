@@ -1,28 +1,28 @@
 # MyPortoV1 - Syakirana Aurieli Pasa
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6–logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4–logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
-[![Playwright](https://img.shields.io/badge/Playwright-tested-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev)
+[![Playwright](https://img.shields.io/badge/Playwright-tested-2EAD33–logo=playwright&logoColor=white)](https://playwright.dev)
 
 ## Tentang
 
-Portofolio **Software Engineer (Web & Mobile)** milik **Syakirana Aurieli Pasa** ? mahasiswa S1 Sistem Informasi Universitas Gunadarma (2024?sekarang, IPK 3.80). Dibangun dari nol dengan konsep **Editorial Terminal**: tipografi `Syne` + `Instrument Serif` + `JetBrains Mono`, dual tema fisik **Carbon Ink** & **Archival Paper** dengan aksen **Cyan**, serta animasi GSAP/ScrollTrigger dan Lenis yang tersinkron.
+Portofolio **Software Engineer (Web & Mobile)** milik **Syakirana Aurieli Pasa** — mahasiswa S1 Sistem Informasi Universitas Gunadarma (2024–sekarang, IPK 3.80). Dibangun dari nol dengan konsep **Editorial Terminal**: tipografi `Syne` + `Instrument Serif` + `JetBrains Mono`, dual tema fisik **Carbon Ink** & **Archival Paper** dengan aksen **Cyan**, serta animasi GSAP/ScrollTrigger dan Lenis yang tersinkron.
 
 Konten utama bilingual **ID / EN** (default Bahasa Indonesia, pilihan tersimpan di `localStorage`). Seluruh data proyek, pengalaman, keahlian, dan sertifikat dipusatkan di `src/data/portfolioData.ts` dan `src/data/i18n.ts`.
 
 ## Struktur Halaman
 
-Navigasi utama: **Home ? About ? Lab ? Portofolio ? Cara Kerja ? Kontak** (indikator garis bawah aktif bergerak halus saat pindah section).
+Navigasi utama: **Home · About · Lab · Portofolio · Cara Kerja · Kontak** (indikator garis bawah aktif bergerak halus saat pindah section).
 
 | Section | Isi |
 | --- | --- |
 | **Home** | Hero, ringkasan profil, CTA ke proyek/CV, link GitHub & LinkedIn. |
 | **About** | Perkenalan singkat dan fakta profil. |
 | **Lab** | Interactive Engineering Lab: diagnostic shell (`help`, `whoami`, `projects`, `education`, `skills`, `experience`, `honors`, `contact`), simulator 7 gerbang logika `MatsiGerbangLogika`, dan penjelasan alur `TanyaMateri`. |
-| **Portofolio** | Satu section gabungan: **Proyek Pilihan** (showcase) ? **Arsip Proyek** (tabel/filter) ? **Keahlian/Tech Stack** ? **Pengalaman & Pendidikan** ? **Sertifikasi & Penghargaan**. |
-| **Cara Kerja** | 3 langkah: **Rancang** (Figma) ? **Bangun** (React ? Next.js ? Tailwind ? Laravel) ? **Rilis** (MySQL ? Supabase ? Git ? GitHub). |
+| **Portofolio** | Satu section gabungan: **Proyek Pilihan** (showcase) · **Arsip Proyek** (tabel/filter) · **Keahlian/Tech Stack** · **Pengalaman & Pendidikan** · **Sertifikasi & Penghargaan**. |
+| **Cara Kerja** | 3 langkah: **Rancang** (Figma) · **Bangun** (React · Next.js · Tailwind · Laravel) · **Rilis** (MySQL · Supabase · Git · GitHub). |
 | **Kontak** | Info kontak langsung (email `mailto:` + salin email, lokasi, GitHub, LinkedIn) dan tombol Lihat CV. Tanpa form pengiriman pihak ketiga. |
 
 ## Fitur
@@ -44,27 +44,27 @@ Screenshot diambil dari tampilan lokal proyek (`npm run dev`) dan disusun mengik
 
 ### Desktop
 
-| Home (Hero) ? tema Carbon Ink |
+| Home (Hero) — tema Carbon Ink |
 | --- |
-| ![Home / Hero ? tema Carbon Ink](docs/screenshots/01-home-hero-ink.png) |
+| ![Home / Hero — tema Carbon Ink](docs/screenshots/01-home-hero-ink.png) |
 
-| 01 ? About |
+| 01 · About |
 | --- |
 | ![About](docs/screenshots/02-about.png) |
 
-| 02 ? Lab (Engineering Lab) |
+| 02 · Lab (Engineering Lab) |
 | --- |
 | ![Lab](docs/screenshots/03-lab.png) |
 
-| 03 ? Portofolio |
+| 03 · Portofolio |
 | --- |
 | ![Portofolio](docs/screenshots/04-portofolio.png) |
 
-| 04 ? Cara Kerja |
+| 04 · Cara Kerja |
 | --- |
 | ![Cara Kerja](docs/screenshots/05-cara-kerja.png) |
 
-| 05 ? Kontak |
+| 05 · Kontak |
 | --- |
 | ![Kontak](docs/screenshots/06-kontak.png) |
 
