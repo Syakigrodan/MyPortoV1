@@ -1,4 +1,4 @@
-﻿# MyPortoV1 - Syakirana Aurieli Pasa
+# MyPortoV1 - Syakirana Aurieli Pasa
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -8,21 +8,21 @@
 
 ## Tentang
 
-Portofolio **Full Stack Developer** milik **Syakirana Aurieli Pasa** — mahasiswa S1 Sistem Informasi Universitas Gunadarma (2024–sekarang, IPK 3.80). Dibangun dari nol dengan konsep **Editorial Terminal**: tipografi `Syne` + `Instrument Serif` + `JetBrains Mono`, dual tema fisik **Carbon Ink** & **Archival Paper** dengan aksen **Cyan**, serta animasi GSAP/ScrollTrigger dan Lenis yang tersinkron.
+Portofolio **Full Stack Developer** milik **Syakirana Aurieli Pasa** - mahasiswa S1 Sistem Informasi Universitas Gunadarma (2024-sekarang, IPK 3.80). Dibangun dari nol dengan konsep **Editorial Terminal**: tipografi `Syne` + `Instrument Serif` + `JetBrains Mono`, dual tema fisik **Carbon Ink** & **Archival Paper** dengan aksen **Cyan**, serta animasi GSAP/ScrollTrigger dan Lenis yang tersinkron.
 
 Konten utama bilingual **ID / EN** (default Bahasa Indonesia, pilihan tersimpan di `localStorage`). Seluruh data proyek, pengalaman, keahlian, dan sertifikat dipusatkan di `src/data/portfolioData.ts` dan `src/data/i18n.ts`.
 
-## Struktur Halaman (setelah revamp)
+## Struktur Halaman
 
-Navigasi utama: **Home · About · Lab · Portofolio · Cara Kerja · Kontak** (dengan indikator garis bawah aktif yang bergerak smooth).
+Navigasi utama: **Home ? About ? Lab ? Portofolio ? Cara Kerja ? Kontak** (indikator garis bawah aktif bergerak halus saat pindah section).
 
 | Section | Isi |
 | --- | --- |
 | **Home** | Hero, ringkasan profil, CTA ke proyek/CV, link GitHub & LinkedIn. |
 | **About** | Perkenalan singkat dan fakta profil. |
 | **Lab** | Interactive Engineering Lab: diagnostic shell (`help`, `whoami`, `projects`, `education`, `skills`, `experience`, `honors`, `contact`), simulator 7 gerbang logika `MatsiGerbangLogika`, dan penjelasan alur `TanyaMateri`. |
-| **Portofolio** | Satu section gabungan: **Proyek Pilihan** (showcase) → **Arsip Proyek** (tabel/filter) → **Keahlian/Tech Stack** → **Pengalaman & Pendidikan** → **Sertifikasi & Penghargaan**. |
-| **Cara Kerja** | 3 langkah: **Rancang** (Figma) → **Bangun** (React · Next.js · Tailwind · Laravel) → **Rilis** (MySQL · Supabase · Git · GitHub). |
+| **Portofolio** | Satu section gabungan: **Proyek Pilihan** (showcase) ? **Arsip Proyek** (tabel/filter) ? **Keahlian/Tech Stack** ? **Pengalaman & Pendidikan** ? **Sertifikasi & Penghargaan**. |
+| **Cara Kerja** | 3 langkah: **Rancang** (Figma) ? **Bangun** (React ? Next.js ? Tailwind ? Laravel) ? **Rilis** (MySQL ? Supabase ? Git ? GitHub). |
 | **Kontak** | Info kontak langsung (email `mailto:` + salin email, lokasi, GitHub, LinkedIn) dan tombol Lihat CV. Tanpa form pengiriman pihak ketiga. |
 
 ## Fitur
@@ -31,41 +31,52 @@ Navigasi utama: **Home · About · Lab · Portofolio · Cara Kerja · Kontak** (
 | --- | --- |
 | **Dual Physical Theme** | Carbon Ink (`#0E0E0D`) & Archival Paper (`#F3EFE6`) + aksen Cyan (`#00E5FF`), tersimpan sebelum render pertama lewat preload script. |
 | **Bahasa Indonesia / English** | Sakelar `ID / EN` di bilah atas; pilihan tersimpan (`syaki-lang`), default Bahasa Indonesia, `<html lang>` ikut sinkron. |
-| **6 Proyek Asli** | `TanyaMateri`, `SiagaKU` ([Zilfs/SiagaKU](https://github.com/Zilfs/SiagaKU), peran Backend & Data), `Sarga`, `Kopi Senja`, `MatsiGerbangLogika` (5 unggulan), plus `SaintekFood` ([Syakigrodan/SaintekFood](https://github.com/Syakigrodan/SaintekFood)) di arsip — dilengkapi screenshot asli. |
+| **6 Proyek Asli** | `TanyaMateri`, `SiagaKU` ([Zilfs/SiagaKU](https://github.com/Zilfs/SiagaKU), peran Backend & Data), `Sarga`, `Kopi Senja`, `MatsiGerbangLogika` (5 unggulan), plus `SaintekFood` ([Syakigrodan/SaintekFood](https://github.com/Syakigrodan/SaintekFood)) di arsip - dilengkapi screenshot asli. |
 | **Project Inspector** | Detail problem/solution, metrik, galeri screenshot, tahap alur kerja, dan keputusan teknis; navigasi antar proyek. |
-| **Keahlian & Riwayat** | 32 teknologi (Bahasa Pemrograman, Framework & Library, Database & Alat); magang Web Developer di PT Adhimatrama (Tebet) & PT Morena Rent (Alternatif Cibubur); **Staff Biro TI — Departemen Media & Komunikasi, BEM FIKTI UG**. |
-| **Galeri Sertifikasi** | 8 entri (`H-01`–`H-08`) dengan 8 PDF sertifikat di `public/sertifikat` + pratinjau/zoom; termasuk Workshop Data Analyst (Technofair 2025, BEM FIKTI UG) dan BNSP Asisten Pemrogram Junior (SMK Prestasi Prima, LSP SMKN 24 Jakarta). |
+| **Keahlian & Riwayat** | 32 teknologi (Bahasa Pemrograman, Framework & Library, Database & Alat); magang Web Developer di PT Adhimatrama (Tebet) & PT Morena Rent (Alternatif Cibubur); **Staff Biro TI - Departemen Media & Komunikasi, BEM FIKTI UG**. |
+| **Galeri Sertifikasi** | 8 entri (`H-01`-`H-08`) dengan 8 PDF sertifikat di `public/sertifikat` + pratinjau/zoom; termasuk Workshop Data Analyst (Technofair 2025, BEM FIKTI UG) dan BNSP Asisten Pemrogram Junior (SMK Prestasi Prima, LSP SMKN 24 Jakarta). |
 | **Modal CV / Resume** | Tombol **Lihat CV** membuka modal 3 tab: ringkasan resume, pratinjau PDF inline (`public/CV_Syakirana.pdf`), dan sorotan proyek + tombol **Unduh CV** / **Buka Tab Baru**. |
 | **UX/Polish** | Splash screen/preloader tematik (ikut mode gelap/terang, loading persentase di tengah), menu navigasi mobile (hamburger), animasi reveal/scroll, cursor magnetik, suara taktil opsional, tombol kembali ke atas. |
 
 ## Tampilan
 
-**Hero (tema Carbon Ink):**
-![Hero desktop](docs/screenshots/01-hero-ink.png)
+Screenshot diambil dari tampilan lokal proyek (`npm run dev`) dan disusun mengikuti urutan menu.
 
-**Tentang Saya & catatan pribadi:**
-![Tentang Saya](docs/screenshots/02-about-ink.png)
+### Desktop
 
-**Proyek pilihan (interactive horizontal):**
-![Proyek pilihan](docs/screenshots/03-selected-projects.png)
+| Home (Hero) ? tema Carbon Ink |
+| --- |
+| ![Home / Hero ? tema Carbon Ink](docs/screenshots/01-home-hero-ink.png) |
 
-**Arsip lengkap proyek:**
-![Arsip proyek](docs/screenshots/04-archive-table.png)
+| 01 ? About |
+| --- |
+| ![About](docs/screenshots/02-about.png) |
 
-**Engineering Lab (CLI, gerbang logika, alur TanyaMateri):**
-![Engineering Lab](docs/screenshots/05-engineering-lab.png)
+| 02 ? Lab (Engineering Lab) |
+| --- |
+| ![Lab](docs/screenshots/03-lab.png) |
 
-**Keahlian & pengalaman:**
-![Keahlian dan pengalaman](docs/screenshots/06-skills-experience.png)
+| 03 ? Portofolio |
+| --- |
+| ![Portofolio](docs/screenshots/04-portofolio.png) |
 
-**Modal CV / Resume:**
-![Modal CV](docs/screenshots/07-cv-modal.png)
+| 04 ? Cara Kerja |
+| --- |
+| ![Cara Kerja](docs/screenshots/05-cara-kerja.png) |
 
-**Tema Archival Paper:**
-![Tema terang](docs/screenshots/08-paper-theme.png)
+| 05 ? Kontak |
+| --- |
+| ![Kontak](docs/screenshots/06-kontak.png) |
 
-**Tampilan mobile + menu navigasi (390px):**
-![Mobile](docs/screenshots/09-mobile-hero.png)
+| Tema Archival Paper |
+| --- |
+| ![Tema Archival Paper](docs/screenshots/07-paper-theme.png) |
+
+### Mobile (390px)
+
+| Home (mobile) | Menu navigasi mobile |
+| --- | --- |
+| ![Home mobile](docs/screenshots/08-mobile-home.png) | ![Menu navigasi mobile](docs/screenshots/09-mobile-menu.png) |
 
 ## Arsitektur
 
@@ -110,7 +121,7 @@ node node_modules/@playwright/test/cli.js test --reporter=list
 
 ## CV & Kontak
 
-- **CV:** [`docs/CV/CV Syaki.pdf`](docs/CV/CV%20Syaki.pdf) — tersedia juga untuk dilihat & diunduh langsung lewat tombol **Lihat CV** di situs
+- **CV:** [`docs/CV/CV Syaki.pdf`](docs/CV/CV%20Syaki.pdf) - tersedia juga untuk dilihat & diunduh langsung lewat tombol **Lihat CV** di situs
 - **GitHub:** [github.com/Syakigrodan](https://github.com/Syakigrodan)
 - **LinkedIn:** [linkedin.com/in/syakirana-aurieli-pasa](https://www.linkedin.com/in/syakirana-aurieli-pasa/)
 - **Email:** `syakirana.2005@gmail.com`
