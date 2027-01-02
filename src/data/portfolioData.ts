@@ -735,7 +735,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
         },
       },
     ],
-    screenshots: [],
+    screenshots: [
+      '/screenshots/SaintekFood-home.webp',
+      '/screenshots/SaintekFood-menu.webp',
+      '/screenshots/SaintekFood-about.webp',
+      '/screenshots/SaintekFood-order.webp',
+      '/screenshots/SaintekFood-team.webp',
+    ],
     githubUrl: 'https://github.com/Syakigrodan/SaintekFood',
   },
 ]

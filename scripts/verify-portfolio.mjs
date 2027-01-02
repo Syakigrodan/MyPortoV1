@@ -23,6 +23,11 @@ const EXPECTED_SCREENSHOTS = [
   'SiagaKU-landing.png',
   'SiagaKU-peta.png',
   'SiagaKU-wilayah.png',
+  'SaintekFood-home.png',
+  'SaintekFood-menu.png',
+  'SaintekFood-about.png',
+  'SaintekFood-order.png',
+  'SaintekFood-team.png',
 ]
 
 const EXPECTED_CERTIFICATES = [
@@ -188,7 +193,7 @@ function checkContent() {
   check(!data.includes('liveUrl'), 'liveUrl still present in portfolioData.ts')
 
   const screenshotRefs = [...data.matchAll(/'(\/screenshots\/[^']+\.webp)'/g)].map((m) => m[1])
-  check(screenshotRefs.length === 17, `expected 17 webp screenshot references, got ${screenshotRefs.length}`)
+  check(screenshotRefs.length === 22, `expected 22 webp screenshot references, got ${screenshotRefs.length}`)
   for (const ref of screenshotRefs) {
     check(isWebp(join(ROOT, 'public', ref)), `screenshot reference not found: public${ref}`)
   }

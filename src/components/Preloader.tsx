@@ -19,13 +19,13 @@ export function Preloader({ onComplete }: PreloaderProps) {
 
     let rafId = 0
     const start = performance.now()
-    const duration = 850
+    const duration = 700
 
     const tick = (now: number) => {
       const elapsed = now - start
       const t = Math.min(1, elapsed / duration)
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - t, 3)
+      // Ease in-out cubic for a smoother, distinct feel
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
       setProgress(Math.round(eased * 100))
 
       if (t < 1) {
@@ -34,7 +34,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         setTimeout(() => {
           setVisible(false)
           onComplete()
-        }, 160)
+        }, 180)
       }
     }
 
@@ -59,43 +59,39 @@ export function Preloader({ onComplete }: PreloaderProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-          exit={{
-            clipPath: 'inset(0% 0% 100% 0%)',
-            transition: { duration: 0.72, ease: [0.77, 0, 0.175, 1] },
-          }}
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] } }}
           onClick={() => {
             setVisible(false)
             onComplete()
           }}
-          className="fixed inset-0 z-[120] flex flex-col justify-between bg-[#0E0E0D] px-6 py-8 text-[#F2EFE9] md:px-12 md:py-10 cursor-pointer select-none"
+          className="fixed inset-0 z-[120] flex cursor-pointer select-none items-center justify-center bg-[var(--bg)] px-6 text-[var(--ink)]"
           aria-label={t('preloaderAria')}
         >
-          <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#9A948A]">
-            <span>SYAKIRANA AURIELI PASA // PORTFOLIO</span>
-            <span>{t('preloaderSkip')}</span>
+          <div className="absolute right-6 top-6 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--ink-muted)] md:right-10 md:top-8">
+            {t('preloaderSkip')}
           </div>
 
-          <div className="flex flex-col gap-4">
-            <div className="flex items-baseline justify-between border-b border-[rgba(242,239,233,0.14)] pb-4">
-              <span className="font-serif-editorial italic text-2xl md:text-4xl text-[#9A948A]">
-                {t('preloaderLoading')}
-              </span>
-              <span className="font-display text-6xl font-extrabold tracking-tight tabular-nums md:text-9xl min-w-[3.2ch] text-right inline-block">
-                {String(progress).padStart(3, '0')}
-              </span>
+          <div className="flex w-full max-w-[320px] flex-col items-center gap-5 text-center md:max-w-[360px]">
+            <span className="font-mono-tech text-[10px] uppercase tracking-[0.32em] text-[var(--ink-muted)]">
+              Syakirana Aurieli Pasa
+            </span>
+
+            <div className="flex items-start justify-center font-display font-extrabold leading-none tracking-tight tabular-nums">
+              <span className="text-7xl md:text-8xl">{progress}</span>
+              <span className="mt-2 text-2xl text-[var(--accent)] md:mt-3 md:text-3xl">%</span>
             </div>
-            <div className="h-[2px] w-full overflow-hidden bg-[rgba(242,239,233,0.12)]">
+
+            <div className="h-[3px] w-full overflow-hidden rounded-full bg-[var(--rule-strong)]">
               <div
-                className="h-full bg-[#00E5FF] transition-[width] duration-75 ease-out"
+                className="h-full rounded-full bg-[var(--accent)] transition-[width] duration-100 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
-          </div>
 
-          <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#7A746B]">
-            <span>NEXT.JS · TYPESCRIPT · LARAVEL · SUPABASE</span>
-            <span>6.2088° S, 106.8456° E</span>
+            <p className="font-serif-editorial text-base italic text-[var(--ink-muted)] md:text-lg">
+              {t('preloaderLoading')}
+            </p>
           </div>
         </motion.div>
       )}

@@ -1,5 +1,5 @@
-﻿import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Moon, Sun, Volume2, VolumeX } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Menu, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react'
 import { PROFILE } from '@/data/portfolioData'
 import { tactileSound } from '@/lib/sound'
 import { useLang } from '@/lib/lang'
@@ -29,6 +29,7 @@ export function TopBar({
   const { t, lang, setLang } = useLang()
   const [wibClock, setWibClock] = useState('')
   const [soundOn, setSoundOn] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
   const navRef = useRef<HTMLElement | null>(null)
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false })
@@ -73,10 +74,33 @@ export function TopBar({
     return () => window.removeEventListener('resize', updateIndicator)
   }, [activeSection, lang])
 
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mobileOpen])
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 1280) setMobileOpen(false)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
   const toggleSound = () => {
     const next = !soundOn
     setSoundOn(next)
     tactileSound.setEnabled(next)
+  }
+
+  const handleNavigate = (sectionId: string) => {
+    tactileSound.playTick(840)
+    onNavigate(sectionId)
+    setMobileOpen(false)
   }
 
   return (
@@ -88,26 +112,27 @@ export function TopBar({
           onClick={() => {
             tactileSound.playTick()
             onNavigate('hero')
+            setMobileOpen(false)
           }}
           data-cursor="TOP"
-          className="flex items-center gap-3 text-left group"
+          className="group flex items-center gap-3 text-left"
         >
-          <span className="flex h-7 w-7 items-center justify-center border border-[var(--rule-strong)] bg-[var(--bg-panel)] font-serif-editorial italic text-base transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
+          <span className="flex h-7 w-7 items-center justify-center border border-[var(--rule-strong)] bg-[var(--bg-panel)] font-serif-editorial text-base italic transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
             {PROFILE.monogram}
           </span>
-          <div className="hidden sm:flex flex-col leading-none">
+          <div className="hidden flex-col leading-none sm:flex">
             <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--ink)]">
               {PROFILE.name}
             </span>
             <span className="mt-0.5 flex items-center gap-1.5 font-mono-tech text-[10px] text-[var(--ink-muted)]">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--ok)] animate-pulse" />
+              <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--ok)]" />
               ID · {wibClock || '00:00:00'} WIB
             </span>
           </div>
         </button>
 
         {/* Center Editorial Navigation */}
-        <nav ref={navRef} aria-label={t('navAria')} className="relative hidden xl:flex items-center gap-1">
+        <nav ref={navRef} aria-label={t('navAria')} className="relative hidden items-center gap-1 xl:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id
             return (
@@ -117,10 +142,7 @@ export function TopBar({
                   itemRefs.current[item.id] = el
                 }}
                 type="button"
-                onClick={() => {
-                  tactileSound.playTick(840)
-                  onNavigate(item.id)
-                }}
+                onClick={() => handleNavigate(item.id)}
                 className={`relative px-2.5 py-1.5 font-mono-tech text-[11px] tracking-[0.14em] transition-colors duration-300 ${
                   isActive
                     ? 'text-[var(--ink)]'
@@ -145,6 +167,24 @@ export function TopBar({
 
         {/* Right Controls */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              tactileSound.playTick(720)
+              setMobileOpen((v) => !v)
+            }}
+            aria-label={mobileOpen ? (lang === 'id' ? 'Tutup menu' : 'Close menu') : (lang === 'id' ? 'Buka menu' : 'Open menu')}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            className={`inline-flex h-8 w-8 items-center justify-center border transition-colors xl:hidden ${
+              mobileOpen
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                : 'border-[var(--rule)] bg-[var(--bg-panel)] text-[var(--ink-muted)] hover:border-[var(--rule-strong)] hover:text-[var(--ink)]'
+            }`}
+          >
+            {mobileOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
+          </button>
+
           {/* Language Switch */}
           <div
             role="group"
@@ -200,6 +240,45 @@ export function TopBar({
             {theme === 'ink' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
           </button>
         </div>
+      </div>
+
+      {/* Mobile Navigation */}
+      <div
+        id="mobile-nav"
+        className={`overflow-hidden border-t border-[var(--rule)] bg-[var(--bg)]/95 backdrop-blur-md transition-[max-height,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] xl:hidden ${
+          mobileOpen ? 'max-h-[28rem] opacity-100' : 'max-h-0 border-transparent opacity-0'
+        }`}
+      >
+        <nav aria-label={t('navAria')} className="editorial-container py-3">
+          <div className="grid gap-1 sm:grid-cols-2">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNavigate(item.id)}
+                  className={`group flex items-center gap-3 border px-3 py-3 text-left transition-colors duration-200 ${
+                    isActive
+                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)]'
+                      : 'border-[var(--rule)] bg-transparent text-[var(--ink-muted)] hover:border-[var(--rule-strong)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  <span className={`font-mono-tech text-[11px] tracking-[0.14em] ${isActive ? 'text-[var(--accent)]' : 'text-[var(--accent)]/70 group-hover:text-[var(--accent)]'}`}>
+                    {item.num}
+                  </span>
+                  <span className="font-mono-tech text-[12px] uppercase tracking-[0.14em]">
+                    {t(item.key)}
+                  </span>
+                  {isActive && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />}
+                </button>
+              )
+            })}
+          </div>
+          <p className="mt-3 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-dim)]">
+            {lang === 'id' ? 'Ketuk bagian untuk navigasi' : 'Tap a section to navigate'}
+          </p>
+        </nav>
       </div>
     </header>
   )

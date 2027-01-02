@@ -143,7 +143,7 @@ export function EngineeringLabSection() {
         {labMode === 'terminal' && (
           <div className="border border-[var(--rule-strong)] bg-[#0b0b0a] text-[#F2EFE9]">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 font-mono-tech text-[11px] text-[#938E83]">
-              <span>syaki@portfolio:~/MyPortoV1</span>
+              <span>syaki@portfolio:~</span>
               <div className="flex flex-wrap gap-1.5">
                 {['help', 'whoami', 'projects', 'education', 'skills', 'experience', 'honors', 'contact', 'clear'].map(
                   (c) => (

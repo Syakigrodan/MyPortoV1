@@ -36,7 +36,7 @@ Navigasi utama: **Home · About · Lab · Portofolio · Cara Kerja · Kontak** (
 | **Keahlian & Riwayat** | 32 teknologi (Bahasa Pemrograman, Framework & Library, Database & Alat); magang Web Developer di PT Adhimatrama (Tebet) & PT Morena Rent (Alternatif Cibubur); **Staff Biro TI — Departemen Media & Komunikasi, BEM FIKTI UG**. |
 | **Galeri Sertifikasi** | 8 entri (`H-01`–`H-08`) dengan 8 PDF sertifikat di `public/sertifikat` + pratinjau/zoom; termasuk Workshop Data Analyst (Technofair 2025, BEM FIKTI UG) dan BNSP Asisten Pemrogram Junior (SMK Prestasi Prima, LSP SMKN 24 Jakarta). |
 | **Modal CV / Resume** | Tombol **Lihat CV** membuka modal 3 tab: ringkasan resume, pratinjau PDF inline (`public/CV_Syakirana.pdf`), dan sorotan proyek + tombol **Unduh CV** / **Buka Tab Baru**. |
-| **UX/Polish** | Preloader `000 → 100`, animasi reveal/scroll, cursor magnetik, suara taktil opsional, tombol kembali ke atas. |
+| **UX/Polish** | Splash screen/preloader tematik (ikut mode gelap/terang, loading persentase di tengah), menu navigasi mobile (hamburger), animasi reveal/scroll, cursor magnetik, suara taktil opsional, tombol kembali ke atas. |
 
 ## Tampilan
 
@@ -64,7 +64,7 @@ Navigasi utama: **Home · About · Lab · Portofolio · Cara Kerja · Kontak** (
 **Tema Archival Paper:**
 ![Tema terang](docs/screenshots/08-paper-theme.png)
 
-**Tampilan mobile (390px):**
+**Tampilan mobile + menu navigasi (390px):**
 ![Mobile](docs/screenshots/09-mobile-hero.png)
 
 ## Arsitektur
