@@ -83,9 +83,8 @@ export function AboutSection() {
               </p>
             </blockquote>
 
-            <div className="flex items-center justify-between border-t border-[var(--rule)] pt-4 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                        <div className="border-t border-[var(--rule)] pt-4 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
               <span>— {PROFILE.name}</span>
-              <span>2026</span>
             </div>
           </aside>
         </div>

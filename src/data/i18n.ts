@@ -280,9 +280,9 @@ export const UI: Record<Lang, UISchema> = {
     preloaderLoading: 'Menyiapkan portofolio',
 
     heroMeta: 'SISTEM INFORMASI · UNIVERSITAS GUNADARMA · 2024',
-    heroLine1: 'FULL-STACK &',
-    heroItalic: 'Web',
-    heroLine2: 'DEVELOPER',
+    heroLine1: 'SOFTWARE',
+    heroItalic: 'Web & Mobile',
+    heroLine2: 'ENGINEER',
     viewProjects: 'Lihat Proyek',
     viewCv: 'Lihat CV',
     portraitAlt: 'Foto profil Syakirana Aurieli Pasa',
@@ -295,7 +295,7 @@ export const UI: Record<Lang, UISchema> = {
     aboutHeadingStart: 'Halo, saya',
     aboutHeadingName: 'Syaki.',
     aboutP1:
-      'Saya mahasiswa Sistem Informasi di Universitas Gunadarma yang senang membangun aplikasi web dari awal hingga siap dipakai — mulai dari merancang skema database dan endpoint backend, membangun antarmuka, hingga menguji dan memperbaiki bug.',
+      'Saya mahasiswa Sistem Informasi di Universitas Gunadarma yang senang membangun aplikasi web dan mobile dari awal hingga siap dipakai ? mulai dari merancang skema database dan endpoint backend, membangun antarmuka, hingga menguji dan memperbaiki bug.',
     aboutP2:
       'Pengalaman magang saya di PT Adhimatrama dan PT Morena Rent berfokus pada aplikasi inventaris: form CRUD dengan Java dan PHP, master barang, dashboard barang masuk/keluar, serta laporan stok berbasis MySQL. Dari sana saya terbiasa menata struktur data dan logika bisnis secara rapi.',
     aboutP3:
@@ -307,7 +307,7 @@ export const UI: Record<Lang, UISchema> = {
     factCollege: 'Kuliah',
     factCollegeValue: 'S1 Sistem Informasi, Universitas Gunadarma (2024 — sekarang) · IPK 3.80',
     factFocus: 'Fokus',
-    factFocusValue: 'Full-stack web: antarmuka, backend, dan basis data',
+    factFocusValue: 'Web & mobile: antarmuka, backend, dan basis data',
     factInternships: 'Magang',
     factInternshipsValue: 'PT Adhimatrama & PT Morena Rent — aplikasi inventaris, 2023',
     factOrganization: 'Organisasi',
@@ -572,9 +572,9 @@ export const UI: Record<Lang, UISchema> = {
     preloaderLoading: 'Preparing portfolio',
 
     heroMeta: 'INFORMATION SYSTEMS · UNIVERSITAS GUNADARMA · 2024',
-    heroLine1: 'FULL-STACK &',
-    heroItalic: 'Web',
-    heroLine2: 'DEVELOPER',
+    heroLine1: 'SOFTWARE',
+    heroItalic: 'Web & Mobile',
+    heroLine2: 'ENGINEER',
     viewProjects: 'View Projects',
     viewCv: 'View CV',
     portraitAlt: 'Profile photo of Syakirana Aurieli Pasa',
@@ -587,7 +587,7 @@ export const UI: Record<Lang, UISchema> = {
     aboutHeadingStart: 'Hello, I am',
     aboutHeadingName: 'Syaki.',
     aboutP1:
-      'I am an Information Systems student at Universitas Gunadarma who enjoys building web applications end to end — from designing database schemas and backend endpoints to crafting interfaces and hunting down bugs.',
+      'I am an Information Systems student at Universitas Gunadarma who enjoys building web and mobile applications end to end ? from designing database schemas and backend endpoints to crafting interfaces and hunting down bugs.',
     aboutP2:
       'My internships at PT Adhimatrama and PT Morena Rent focused on inventory applications: Java and PHP CRUD forms, item masters, inbound/outbound dashboards, and MySQL stock reports. That work taught me to keep data and business logic clean and orderly.',
     aboutP3:
@@ -599,7 +599,7 @@ export const UI: Record<Lang, UISchema> = {
     factCollege: 'University',
     factCollegeValue: 'B.Sc. Information Systems, Universitas Gunadarma (2024 — present) · GPA 3.80',
     factFocus: 'Focus',
-    factFocusValue: 'Full-stack web: interfaces, backend, and databases',
+    factFocusValue: 'Web & mobile: interfaces, backend, and databases',
     factInternships: 'Internships',
     factInternshipsValue: 'PT Adhimatrama & PT Morena Rent — inventory apps, 2023',
     factOrganization: 'Organization',
