@@ -842,10 +842,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'languages',
     code: '01',
-    title: { id: 'Bahasa Pemrograman', en: 'Programming Languages' },
+    title: { id: 'Bahasa, Markup & Styling', en: 'Languages, Markup & Styling' },
     note: {
-      id: 'Bahasa pemrograman yang saya kuasai dan pakai di proyek.',
-      en: 'Programming languages I work with across my projects.',
+      id: 'Bahasa pemrograman, markup, dan styling yang saya pakai di proyek.',
+      en: 'Programming, markup, and styling languages I use across my projects.',
     },
     items: [
       'HTML5',
